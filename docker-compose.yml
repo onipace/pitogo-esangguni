@@ -1,0 +1,125 @@
+services:
+  esangguni-landing:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: esangguni:latest
+    container_name: esangguni-landing
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3080:3000"
+    env_file:
+      - .env.landing
+    environment:
+      - AUTH_TRUST_HOST=true
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - esangguni-network
+
+  esangguni-app:
+    image: esangguni:latest
+    container_name: esangguni-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3081:3000"
+    env_file:
+      - .env.app
+    environment:
+      - LIGHTRAG_SERVICE_URL=http://lightrag-service:8020
+      - AUTH_TRUST_HOST=true
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      esangguni-landing:
+        condition: service_started
+      lightrag-service:
+        condition: service_healthy
+    networks:
+      - esangguni-network
+
+  lightrag-service:
+    build:
+      context: ./lightrag-service
+      dockerfile: Dockerfile
+    container_name: lightrag-service
+    restart: unless-stopped
+    env_file:
+      - ./lightrag-service/.env
+    volumes:
+      - ./lightrag-service/wiki:/app/wiki:ro
+      - lightrag-data:/app/lightrag_data
+    expose:
+      - "8020"
+    networks:
+      - esangguni-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8020/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+
+  lightrag-admin:
+    build:
+      context: ./lightrag-admin
+      dockerfile: Dockerfile
+    container_name: lightrag-admin
+    restart: unless-stopped
+    environment:
+      - LIGHTRAG_SERVICE_URL=http://lightrag-service:8020
+      - ADMIN_PASSWORD=${LIGHTRAG_ADMIN_PASSWORD:-admin123}
+    expose:
+      - "3001"
+    networks:
+      - esangguni-network
+    depends_on:
+      lightrag-service:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    container_name: esangguni-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    depends_on:
+      - esangguni-landing
+      - esangguni-app
+      - lightrag-admin
+    networks:
+      - esangguni-network
+
+  certbot:
+    image: certbot/certbot
+    container_name: esangguni-certbot
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+volumes:
+  lightrag-data:
+    driver: local
+
+networks:
+  esangguni-network:
+    driver: bridge

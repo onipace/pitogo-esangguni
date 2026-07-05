@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eSANGGUNI — Stakeholder Pitch Deck</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/theme/white.min.css">
+  <style>
+    /* ===== DESIGN SYSTEM ===== */
+    :root {
+      --navy: #1a2744;
+      --navy-deep: #111c33;
+      --navy-light: #2a3f5f;
+      --gold: #c4a035;
+      --gold-light: #e8d490;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --slate: #f1f3f8;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --red: #dc2626;
+      --gradient-hero: linear-gradient(135deg, #111c33 0%, #1a2744 40%, #2563eb 100%);
+      --gradient-gold: linear-gradient(135deg, #c4a035 0%, #d4b84a 100%);
+      --shadow-gov: 0 4px 24px -4px rgba(26,39,68,0.18);
+      --shadow-gov-lg: 0 12px 40px -8px rgba(26,39,68,0.25);
+    }
+
+    /* ===== GLOBAL OVERRIDES ===== */
+    .reveal {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+    }
+    .reveal h1 { font-size: 2.8em; }
+    .reveal h2 { font-size: 2em; }
+    .reveal h3 { font-size: 1.3em; font-weight: 700; }
+    .reveal p { line-height: 1.6; }
+    .reveal section { text-align: left; overflow: hidden; }
+
+    /* ===== SLIDE BACKGROUNDS ===== */
+    .reveal .slides section[data-bg="hero"] { color: white; }
+    .reveal .slides section[data-bg="hero"] h1,
+    .reveal .slides section[data-bg="hero"] h2,
+    .reveal .slides section[data-bg="hero"] h3 { color: white; }
+    .reveal .slides section[data-bg="dark"] { color: white; }
+    .reveal .slides section[data-bg="dark"] h1,
+    .reveal .slides section[data-bg="dark"] h2,
+    .reveal .slides section[data-bg="dark"] h3 { color: white; }
+
+    /* ===== GOLD ACCENT TOP LINE ===== */
+    .gold-line {
+      height: 3px;
+      background: var(--gradient-gold);
+      width: 100%;
+      position: absolute;
+      top: 0; left: 0;
+      z-index: 10;
+    }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      font-size: 0.65em;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5em;
+    }
+    [data-bg="dark"] .section-label,
+    [data-bg="hero"] .section-label { color: var(--gold); }
+
+    /* ===== GOLD DIVIDER ===== */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 1em 0;
+    }
+    .gold-divider .line { height: 1px; width: 48px; background: rgba(196,160,53,0.5); }
+    .gold-divider .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.7; }
+
+    /* ===== STAT COUNTERS ===== */
+    .stat-grid {
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      margin: 1.5em 0;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      text-align: center;
+      padding: 1em 1.5em;
+      border-radius: 12px;
+      min-width: 160px;
+    }
+    .stat-card.dark {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-card.light {
+      background: white;
+      border: 1px solid var(--blue-light);
+      box-shadow: var(--shadow-gov);
+    }
+    .stat-number {
+      font-size: 3em;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.6em;
+      font-weight: 600;
+      opacity: 0.7;
+      margin-top: 0.3em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== TWO COLUMN LAYOUT ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5em;
+      align-items: center;
+      text-align: left;
+    }
+    .two-col.wide-left { grid-template-columns: 1.2fr 0.8fr; }
+    .two-col.wide-right { grid-template-columns: 0.8fr 1.2fr; }
+
+    /* ===== THREE COLUMN LAYOUT ===== */
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5em;
+    }
+
+    /* ===== 2x2 GRID ===== */
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1em;
+    }
+
+    /* ===== MODULE CARDS ===== */
+    .module-card {
+      background: white;
+      border: 1px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 1.2em;
+      text-align: left;
+      box-shadow: var(--shadow-gov);
+    }
+    .module-card h3 { font-size: 1.1em; margin: 0.5em 0 0.2em; }
+    .module-card .subtitle {
+      font-size: 0.5em;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.5;
+      font-weight: 600;
+    }
+    .module-card p { font-size: 0.65em; opacity: 0.7; margin-top: 0.5em; line-height: 1.5; }
+    .module-icon {
+      display: inline-flex;
+      width: 44px; height: 44px;
+      align-items: center; justify-content: center;
+      border-radius: 10px;
+      font-size: 1.2em;
+    }
+
+    /* ===== PAIN POINT ROWS ===== */
+    .pain-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1em;
+      padding: 0.8em 0;
+      border-bottom: 1px solid rgba(26,39,68,0.06);
+    }
+    .pain-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+      margin-top: 0.4em;
+    }
+    .pain-row strong { font-size: 0.8em; }
+    .pain-row span { font-size: 0.65em; opacity: 0.6; }
+
+    /* ===== COST CARDS ===== */
+    .cost-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.2em;
+      text-align: left;
+    }
+    .cost-card h3 { color: var(--gold); font-size: 0.9em; margin-bottom: 0.5em; }
+    .cost-card p { font-size: 0.6em; opacity: 0.7; line-height: 1.6; color: white; }
+
+    /* ===== COMPARISON TABLE ===== */
+    .comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.5em;
+      margin: 0.5em 0;
+    }
+    .comp-table th {
+      background: var(--navy);
+      color: white;
+      padding: 0.7em 0.8em;
+      text-align: center;
+      font-weight: 700;
+    }
+    .comp-table th:first-child { text-align: left; }
+    .comp-table th.highlight { background: var(--gold); color: var(--navy-deep); }
+    .comp-table td {
+      padding: 0.6em 0.8em;
+      text-align: center;
+      border-bottom: 1px solid rgba(26,39,68,0.08);
+    }
+    .comp-table td:first-child { text-align: left; font-weight: 600; }
+    .comp-table tr:hover { background: var(--slate); }
+    .check { color: var(--green); font-weight: 700; }
+    .cross { color: var(--red); opacity: 0.4; }
+    .partial { color: var(--amber); font-size: 0.85em; }
+
+    /* ===== VERSUS COLUMNS ===== */
+    .vs-col {
+      border-radius: 12px;
+      padding: 1.5em;
+      text-align: left;
+    }
+    .vs-col.bad {
+      background: rgba(220,38,38,0.08);
+      border: 1px solid rgba(220,38,38,0.15);
+    }
+    .vs-col.good {
+      background: rgba(196,160,53,0.1);
+      border: 2px solid var(--gold);
+    }
+    .vs-col h3 { font-size: 0.85em; margin-bottom: 0.7em; }
+    .vs-col li { font-size: 0.6em; margin: 0.5em 0; line-height: 1.5; }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      margin: 2em 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 20px; left: 40px; right: 40px;
+      height: 3px;
+      background: rgba(26,39,68,0.12);
+      z-index: 0;
+    }
+    .timeline-node { flex: 1; text-align: center; position: relative; z-index: 1; }
+    .timeline-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 0.6em; font-weight: 800;
+      margin-bottom: 0.8em;
+    }
+    .timeline-dot.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+      animation: pulseGold 2s infinite;
+    }
+    .timeline-node h4 { font-size: 0.65em; font-weight: 700; color: var(--navy); margin: 0; }
+    .timeline-node p { font-size: 0.5em; opacity: 0.6; margin-top: 0.3em; }
+
+    /* ===== ADOPTION STEPS ===== */
+    .steps-flow {
+      display: flex;
+      align-items: flex-start;
+      gap: 1em;
+      margin: 1.2em 0;
+    }
+    .step-card {
+      flex: 1;
+      background: white;
+      border: 1px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 1.2em;
+      text-align: center;
+      box-shadow: var(--shadow-gov);
+    }
+    .step-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 1.1em; font-weight: 800;
+      margin-bottom: 0.5em;
+    }
+    .step-card h3 { font-size: 0.85em; text-align: center; }
+    .step-card p { font-size: 0.55em; opacity: 0.65; text-align: center; margin-top: 0.4em; line-height: 1.5; }
+    .step-arrow {
+      display: flex;
+      align-items: center;
+      font-size: 1.5em;
+      color: var(--gold);
+      padding-top: 2em;
+    }
+
+    /* ===== SCREENSHOT STYLES ===== */
+    .screenshot {
+      border-radius: 12px;
+      box-shadow: var(--shadow-gov-lg);
+      max-height: 65vh;
+      width: auto;
+      object-fit: contain;
+    }
+    .screenshot-sm {
+      border-radius: 8px;
+      box-shadow: var(--shadow-gov);
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* ===== PHONE MOCKUP ===== */
+    .phone-frame {
+      background: #000;
+      border-radius: 28px;
+      padding: 8px;
+      display: inline-block;
+      box-shadow: var(--shadow-gov-lg);
+      max-width: 200px;
+    }
+    .phone-frame img { border-radius: 20px; width: 100%; display: block; }
+
+    /* ===== MODULE BADGE ===== */
+    .module-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      padding: 0.3em 1em;
+      border-radius: 50px;
+      font-size: 0.6em;
+      font-weight: 700;
+    }
+    .module-badge.ella { background: rgba(37,99,235,0.1); color: var(--blue); }
+    .module-badge.obra { background: var(--green-light); color: var(--green); }
+    .module-badge.yala { background: var(--amber-light); color: var(--amber); }
+
+    /* ===== BIG QUOTE ===== */
+    .big-quote {
+      font-size: 0.75em;
+      font-style: italic;
+      line-height: 1.6;
+      opacity: 0.8;
+      border-left: 3px solid var(--gold);
+      padding-left: 1em;
+      margin: 1em 0;
+    }
+
+    /* ===== FLAG STRIPE ===== */
+    .flag-stripe {
+      display: flex;
+      height: 4px;
+      width: 120px;
+      margin: 1.5em auto 0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .flag-stripe span { flex: 1; }
+
+    /* ===== CTA PILL ===== */
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 0.6em 1.5em;
+      font-size: 0.65em;
+      color: white;
+      backdrop-filter: blur(4px);
+      margin: 0.3em;
+    }
+    .cta-pill strong { color: var(--gold-light); }
+
+    /* ===== EMPHASIS ===== */
+    .emphasis { color: var(--gold); font-weight: 700; }
+    .emphasis-big {
+      font-size: 1.8em;
+      font-weight: 800;
+      color: var(--gold);
+      text-align: center;
+      margin: 0.5em 0;
+    }
+
+    /* ===== BOTTOM TEXT ===== */
+    .bottom-text {
+      font-size: 0.55em;
+      opacity: 0.5;
+      text-align: center;
+      margin-top: 1.5em;
+    }
+    [data-bg="dark"] .bottom-text,
+    [data-bg="hero"] .bottom-text { color: rgba(255,255,255,0.5); }
+
+    /* ===== STAKEHOLDER VALUE CARD ===== */
+    .value-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5em;
+      border: 1px solid var(--blue-light);
+      box-shadow: var(--shadow-gov);
+      text-align: center;
+    }
+    .value-card .icon {
+      font-size: 2em;
+      margin-bottom: 0.3em;
+    }
+    .value-card h3 {
+      font-size: 0.85em;
+      margin: 0.3em 0;
+    }
+    .value-card p {
+      font-size: 0.55em;
+      opacity: 0.65;
+      line-height: 1.5;
+    }
+
+    /* ===== ROI HIGHLIGHT ===== */
+    .roi-box {
+      background: linear-gradient(135deg, rgba(196,160,53,0.08), rgba(37,99,235,0.05));
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.5em 2em;
+      text-align: center;
+      margin: 1em auto;
+      max-width: 600px;
+    }
+    .roi-box .number {
+      font-size: 2.5em;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .roi-box .label {
+      font-size: 0.7em;
+      opacity: 0.7;
+      margin-top: 0.3em;
+    }
+
+    /* ===== FRAGMENT OVERRIDES ===== */
+    .reveal .fragment.scale-in {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 0.5s ease;
+    }
+    .reveal .fragment.scale-in.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(196,160,53,0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(196,160,53,0); }
+    }
+
+    /* ===== PRINT STYLES ===== */
+    @media print {
+      .reveal section[data-background-color],
+      .reveal section[data-background-gradient] {
+        background: white !important;
+        color: var(--navy) !important;
+      }
+      .reveal section[data-background-color] h1,
+      .reveal section[data-background-color] h2,
+      .reveal section[data-background-color] h3,
+      .reveal section[data-background-gradient] h1,
+      .reveal section[data-background-gradient] h2,
+      .reveal section[data-background-gradient] h3 {
+        color: var(--navy) !important;
+      }
+      .stat-number { color: var(--navy) !important; }
+      .screenshot, .screenshot-sm { box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============================================ -->
+      <!-- ACT I: EXECUTIVE SUMMARY (Slides 1-3)       -->
+      <!-- ============================================ -->
+
+      <!-- SLIDE 1: Title -->
+      <section data-bg="hero" data-background-gradient="linear-gradient(135deg, #1e3355 0%, #2a4a7a 35%, #4a80c4 70%, #6fa3e0 100%)" data-transition="zoom">
+        <div class="gold-line"></div>
+        <div style="text-align:center;">
+          <p class="section-label" style="letter-spacing:0.25em; font-size:0.55em;">STAKEHOLDER PITCH DECK</p>
+          <h1 style="font-size:3.5em; margin:0.1em 0;">eSANGGUNI</h1>
+          <p style="font-size:0.85em; opacity:0.85; font-weight:500; margin-top:0;">AI-Powered Local Governance for Every Municipality</p>
+          <div class="gold-divider">
+            <div class="line"></div><div class="dot"></div><div class="line"></div>
+          </div>
+          <p style="font-size:0.7em; font-style:italic; opacity:0.6; margin-top:0.5em;">
+            "Para sa bawat Sanggunian, para sa bawat mamamayan."
+          </p>
+          <div style="margin-top:1.5em;">
+            <p style="font-size:0.55em; opacity:0.7; margin:0;">Presented to Municipal Stakeholders &amp; Decision Makers</p>
+            <p style="font-size:0.5em; opacity:0.5; margin:0.3em 0;">Municipality of Pitogo, Province of Quezon &bull; CALABARZON Region IV-A</p>
+          </div>
+          <div class="flag-stripe" style="margin-top:1em;">
+            <span style="background:#0038A8;"></span>
+            <span style="background:#CE1126;"></span>
+            <span style="background:#FCD116;"></span>
+          </div>
+        </div>
+        <aside class="notes">Good morning/afternoon. Thank you for your time today. I'm presenting eSANGGUNI — the first AI-powered legal intelligence platform built specifically for Philippine local government units. Today I'll show you what it does, why it matters, and how it can transform governance in your municipality.</aside>
+      </section>
+
+      <!-- SLIDE 2: Executive Summary -->
+      <section>
+        <p class="section-label">EXECUTIVE SUMMARY</p>
+        <h2 style="margin-top:0;">What is eSANGGUNI?</h2>
+        <div class="two-col" style="margin-top:1em;">
+          <div>
+            <p style="font-size:0.7em; line-height:1.8; opacity:0.8;">
+              eSANGGUNI is an <strong>AI-powered platform</strong> that gives every Sangguniang Bayan instant access to:
+            </p>
+            <div style="margin-top:0.8em;">
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.8em; margin:0.6em 0;">
+                <span style="background:rgba(37,99,235,0.1); color:var(--blue); padding:0.4em 0.8em; border-radius:8px; font-size:0.65em; font-weight:700;">E.L.L.A.</span>
+                <span style="font-size:0.6em;">Legal research with exact R.A. 7160 citations</span>
+              </div>
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.8em; margin:0.6em 0;">
+                <span style="background:var(--green-light); color:var(--green); padding:0.4em 0.8em; border-radius:8px; font-size:0.65em; font-weight:700;">O.B.R.A.</span>
+                <span style="font-size:0.6em;">Ordinance drafting with compliance review</span>
+              </div>
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.8em; margin:0.6em 0;">
+                <span style="background:var(--amber-light); color:var(--amber); padding:0.4em 0.8em; border-radius:8px; font-size:0.65em; font-weight:700;">Y.A.L.A.</span>
+                <span style="font-size:0.6em;">24/7 citizen services in Filipino &amp; English</span>
+              </div>
+            </div>
+            <div class="fragment fade-up" style="margin-top:1.2em; padding:0.8em; background:var(--slate); border-radius:12px; border-left:3px solid var(--gold);">
+              <p style="font-size:0.6em; margin:0; font-weight:600; color:var(--navy);">Already live for the Municipality of Pitogo, Quezon</p>
+              <p style="font-size:0.5em; margin:0.2em 0 0; opacity:0.6;">Deployed at pitogo.esangguni.ph with 920 indexed legal documents</p>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/10_landing_hero_full.png" class="screenshot" style="max-height:50vh;" alt="eSANGGUNI Landing Page">
+          </div>
+        </div>
+        <aside class="notes">eSANGGUNI is three AI modules in one platform. E.L.L.A. handles legal research. O.B.R.A. handles ordinance drafting. Y.A.L.A. handles citizen services. All grounded in 920 indexed legal documents — not generic AI guessing about law. And it's already live.</aside>
+      </section>
+
+      <!-- SLIDE 3: Value Proposition -->
+      <section data-bg="dark" data-background-color="#1a2744">
+        <div style="text-align:center;">
+          <p class="section-label">WHY THIS MATTERS</p>
+          <h2 style="color:white; font-size:1.8em;">The Value for Your Municipality</h2>
+          <div class="three-col" style="margin-top:1.5em;">
+            <div class="value-card fragment fade-up">
+              <div class="icon">&#9201;</div>
+              <h3>Save Time</h3>
+              <p>Legal research in 30 seconds instead of 3-5 hours per session. Draft ordinances in minutes, not days.</p>
+            </div>
+            <div class="value-card fragment fade-up">
+              <div class="icon">&#128176;</div>
+              <h3>Save Money</h3>
+              <p>&#8369;5,000/month vs &#8369;10,000-50,000 per legal consultation. ROI from the first query.</p>
+            </div>
+            <div class="value-card fragment fade-up">
+              <div class="icon">&#128101;</div>
+              <h3>Serve Citizens</h3>
+              <p>24/7 access to municipal information in Filipino. No more "come back tomorrow."</p>
+            </div>
+          </div>
+          <div class="fragment fade-up roi-box" style="margin-top:1.5em; background:rgba(255,255,255,0.05); border-color:rgba(196,160,53,0.6);">
+            <div class="number" style="color:var(--gold);">10x</div>
+            <div class="label" style="color:rgba(255,255,255,0.7);">Return on investment vs. traditional legal consultation</div>
+          </div>
+        </div>
+        <aside class="notes">Three value pillars. Time: what took hours now takes seconds. Money: the subscription costs less than a single consultation. Service: citizens get answers 24/7 in their language. The ROI is immediate and measurable.</aside>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ACT II: THE PROBLEM (Slides 4-6)            -->
+      <!-- ============================================ -->
+
+      <!-- SLIDE 4: The Landscape -->
+      <section data-bg="dark" data-background-color="#111c33">
+        <div style="text-align:center;">
+          <p class="section-label">THE PHILIPPINE GOVERNANCE LANDSCAPE</p>
+          <div class="stat-number" data-count="1488" style="font-size:3.8em;">1,488</div>
+          <p style="font-size:0.85em; opacity:0.8; color:white;">Municipalities Governed Under R.A. 7160</p>
+          <div class="stat-grid" style="margin-top:1.2em;">
+            <div class="stat-card dark fragment fade-up">
+              <div class="stat-number" data-count="536" style="font-size:1.8em;">536</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Sections in the Local Government Code</div>
+            </div>
+            <div class="stat-card dark fragment fade-up">
+              <div class="stat-number" data-count="0" style="font-size:1.8em; color:var(--red);">0</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">AI Legal Tools Available for LGUs</div>
+            </div>
+            <div class="stat-card dark fragment fade-up">
+              <div class="stat-number" style="font-size:1.5em;">&#8369;10K&ndash;50K</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Per Legal Consultation</div>
+            </div>
+          </div>
+          <p class="fragment fade-up" style="font-size:0.6em; opacity:0.5; color:white; margin-top:1em; font-style:italic;">
+            Every municipality governs under the same 536-section law &mdash; most without a single lawyer on staff.
+          </p>
+        </div>
+        <aside class="notes">1,488 municipalities. Every one governed by the same 536-section law — R.A. 7160. And yet the vast majority of them, especially 4th to 6th class municipalities, have zero dedicated legal counsel. A single consultation costs 10 to 50 thousand pesos.</aside>
+      </section>
+
+      <!-- SLIDE 5: Pain Points -->
+      <section>
+        <p class="section-label">THE CHALLENGE</p>
+        <h2 style="margin-top:0;">What Your Sanggunian Faces Daily</h2>
+        <div style="margin-top:1em;">
+          <div class="pain-row fragment fade-up">
+            <div class="pain-dot"></div>
+            <div><strong>No Dedicated Legal Counsel</strong> &mdash; <span>4th-6th class municipalities cannot afford lawyers for the Sanggunian. Legal opinions cost &#8369;10K-50K each.</span></div>
+          </div>
+          <div class="pain-row fragment fade-up">
+            <div class="pain-dot"></div>
+            <div><strong>Hours Lost to Manual Research</strong> &mdash; <span>SB members spend 3-5 hours per session searching 536 sections of dense legal text for the right provision.</span></div>
+          </div>
+          <div class="pain-row fragment fade-up">
+            <div class="pain-dot"></div>
+            <div><strong>Ultra Vires Risk</strong> &mdash; <span>Improperly drafted ordinances get struck down by the Province. COA disallows funds, directly affecting constituents.</span></div>
+          </div>
+          <div class="pain-row fragment fade-up">
+            <div class="pain-dot"></div>
+            <div><strong>Citizen Information Gap</strong> &mdash; <span>Residents cannot access government information after office hours. Legal jargon creates barriers.</span></div>
+          </div>
+          <div class="pain-row fragment fade-up">
+            <div class="pain-dot"></div>
+            <div><strong>Institutional Memory Loss</strong> &mdash; <span>Knowledge leaves when officials' terms end every three years. No system preserves legislative expertise.</span></div>
+          </div>
+        </div>
+        <aside class="notes">These aren't hypothetical problems. In municipalities like Pitogo, sanggunian members spend hours every session searching dense legal text. One wrong citation means a disallowed ordinance — and COA will flag it.</aside>
+      </section>
+
+      <!-- SLIDE 6: Cost of Status Quo -->
+      <section data-bg="dark" data-background-color="#1a2744">
+        <div style="text-align:center;">
+          <p class="section-label">THE COST OF DOING NOTHING</p>
+          <h2 style="color:white;">What Inaction Costs Your Municipality</h2>
+          <div class="three-col" style="margin-top:1.5em;">
+            <div class="cost-card fragment fade-up">
+              <h3>Financial Risk</h3>
+              <p>Ultra vires ordinances trigger COA disallowances. Each one drains municipal funds from services your constituents need.</p>
+            </div>
+            <div class="cost-card fragment fade-up">
+              <h3>Productivity Loss</h3>
+              <p>Hours per session on manual legal research. Delayed legislation creates backlogs that stretch weeks into months.</p>
+            </div>
+            <div class="cost-card fragment fade-up">
+              <h3>Public Trust Erosion</h3>
+              <p>Citizens can't access information after 5 PM. Legal jargon creates barriers. Trust in local governance declines.</p>
+            </div>
+          </div>
+          <p class="fragment fade-up" style="color:var(--gold); font-size:0.7em; font-style:italic; margin-top:1.5em;">
+            The gap between the law and the people it serves keeps growing every day.
+          </p>
+        </div>
+        <aside class="notes">Inaction has real costs — financial, operational, and reputational. An ultra vires ordinance doesn't just embarrass the sanggunian. It means COA disallowances that affect every citizen in the municipality.</aside>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ACT III: THE SOLUTION (Slides 7-10)         -->
+      <!-- ============================================ -->
+
+      <!-- SLIDE 7: Introducing eSANGGUNI -->
+      <section data-bg="hero" data-background-gradient="linear-gradient(135deg, #111c33 0%, #1a2744 40%, #2563eb 100%)" data-transition="zoom">
+        <div style="text-align:center;">
+          <p class="section-label">THE SOLUTION</p>
+          <h1 style="font-size:3em; margin:0.2em 0;">eSANGGUNI</h1>
+          <p style="font-size:0.85em; opacity:0.85; font-weight:500;">An AI Legal Team for Your Sangguniang Bayan</p>
+          <div class="gold-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+          <p style="font-size:0.6em; opacity:0.65; max-width:600px; margin:0.8em auto; line-height:1.7;">
+            Three specialized AI modules for legal research, ordinance drafting, and citizen services &mdash; all grounded in the full text of R.A. 7160 and your municipality's own ordinances.
+          </p>
+          <div style="margin-top:1.5em; display:flex; justify-content:center; gap:0.8em; flex-wrap:wrap;">
+            <span class="fragment fade-up" style="background:rgba(37,99,235,0.2); color:#93c5fd; padding:0.5em 1.2em; border-radius:50px; font-size:0.65em; font-weight:700;">E.L.L.A. &mdash; Legal Research</span>
+            <span class="fragment fade-up" style="background:rgba(5,150,105,0.2); color:#6ee7b7; padding:0.5em 1.2em; border-radius:50px; font-size:0.65em; font-weight:700;">O.B.R.A. &mdash; Ordinance Drafting</span>
+            <span class="fragment fade-up" style="background:rgba(217,119,6,0.2); color:#fcd34d; padding:0.5em 1.2em; border-radius:50px; font-size:0.65em; font-weight:700;">Y.A.L.A. &mdash; Citizen Services</span>
+          </div>
+        </div>
+        <aside class="notes">This is eSANGGUNI. Think of it as an AI legal team that never sleeps, never takes a leave, and always cites the actual law. Three modules, one platform, all grounded in real Philippine legal text.</aside>
+      </section>
+
+      <!-- SLIDE 8: Three Modules Deep Dive -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">THREE AI MODULES</p>
+          <h2 style="text-align:center; font-size:1.8em;">One Platform, Three Capabilities</h2>
+        </div>
+        <div class="three-col" style="margin-top:1.5em;">
+          <div class="module-card fragment fade-up">
+            <div class="module-icon" style="background:rgba(37,99,235,0.1);">&#128218;</div>
+            <h3 style="color:var(--blue);">E.L.L.A.</h3>
+            <div class="subtitle">Electronic Legal Legislative Assistant</div>
+            <p>Ask any R.A. 7160 question in natural language. Get complete answers with exact section citations in under 30 seconds.</p>
+          </div>
+          <div class="module-card fragment fade-up">
+            <div class="module-icon" style="background:var(--green-light);">&#128203;</div>
+            <h3 style="color:var(--green);">O.B.R.A.</h3>
+            <div class="subtitle">Ordinance Builder &amp; Review Assistant</div>
+            <p>Draft compliant ordinances through a guided wizard. AI compliance review scores every draft against R.A. 7160 requirements.</p>
+          </div>
+          <div class="module-card fragment fade-up">
+            <div class="module-icon" style="background:var(--amber-light);">&#128172;</div>
+            <h3 style="color:var(--amber);">Y.A.L.A.</h3>
+            <div class="subtitle">Your Accessible Legislative Aide</div>
+            <p>Citizens get 24/7 answers in plain Filipino or English. No login required. Business permits, taxes, barangay services.</p>
+          </div>
+        </div>
+        <p class="bottom-text fragment fade-up">Powered by RAG over <strong style="color:var(--gold);">920 legal documents</strong> &mdash; not generic AI guessing about law.</p>
+        <aside class="notes">Each module solves a specific pain point. E.L.L.A. replaces hours of manual research. O.B.R.A. replaces the blank-page fear and compliance risk. Y.A.L.A. replaces the "come back tomorrow" citizen experience.</aside>
+      </section>
+
+      <!-- SLIDE 9: How It Works (Technical) -->
+      <section data-background-color="#f1f3f8">
+        <div class="two-col">
+          <div>
+            <p class="section-label">HOW IT WORKS</p>
+            <h2 style="margin-top:0;">Built on Real Law,<br>Not Guesswork</h2>
+            <p style="font-size:0.65em; opacity:0.7; line-height:1.7;">
+              Retrieval-Augmented Generation (RAG) ensures every AI answer is grounded in actual legal text &mdash; never hallucinated.
+            </p>
+            <div style="margin-top:1em;">
+              <div style="display:flex; align-items:center; gap:0.8em; margin:0.5em 0;">
+                <span style="background:var(--blue-light); color:var(--blue); font-weight:800; padding:0.3em 0.8em; border-radius:8px; font-size:0.7em;">536</span>
+                <span style="font-size:0.65em;">R.A. 7160 Sections (Local Government Code)</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.8em; margin:0.5em 0;">
+                <span style="background:var(--green-light); color:var(--green); font-weight:800; padding:0.3em 0.8em; border-radius:8px; font-size:0.7em;">39</span>
+                <span style="font-size:0.65em;">IRR Implementing Rules &amp; Regulations</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.8em; margin:0.5em 0;">
+                <span style="background:var(--amber-light); color:var(--amber); font-weight:800; padding:0.3em 0.8em; border-radius:8px; font-size:0.7em;">349</span>
+                <span style="font-size:0.65em;">Pitogo Municipal Ordinances (1989-2025)</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.8em; margin:0.8em 0; padding-top:0.5em; border-top:2px solid var(--gold);">
+                <span style="background:var(--gold); color:var(--navy-deep); font-weight:800; padding:0.3em 0.8em; border-radius:8px; font-size:0.7em;">920</span>
+                <span style="font-size:0.65em; font-weight:700;">Total Indexed Documents</span>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <!-- RAG Flow Diagram -->
+            <div style="display:flex; flex-direction:column; gap:0.8em; align-items:center;">
+              <div style="background:var(--navy); color:white; padding:0.8em 2em; border-radius:12px; font-size:0.7em; font-weight:700;">User Asks a Question</div>
+              <div style="color:var(--gold); font-size:1.2em;">&darr;</div>
+              <div style="background:var(--blue); color:white; padding:0.8em 2em; border-radius:12px; font-size:0.7em; font-weight:700;">Search 920 Legal Documents<br><span style="font-weight:400; font-size:0.85em;">Find relevant provisions</span></div>
+              <div style="color:var(--gold); font-size:1.2em;">&darr;</div>
+              <div style="background:var(--navy-light); color:white; padding:0.8em 2em; border-radius:12px; font-size:0.7em; font-weight:700;">AI + Matched Legal Text<br><span style="font-weight:400; font-size:0.85em;">Answer grounded in law</span></div>
+              <div style="color:var(--gold); font-size:1.2em;">&darr;</div>
+              <div style="background:var(--gold); color:var(--navy-deep); padding:0.8em 2em; border-radius:12px; font-size:0.7em; font-weight:800;">Cited, Verifiable Answer</div>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">The key differentiator is RAG — Retrieval-Augmented Generation. Every question first searches our indexed legal database. The AI only sees matched provisions. It cannot hallucinate sections that don't exist. Every citation is verifiable by the user.</aside>
+      </section>
+
+      <!-- SLIDE 10: Live in Pitogo -->
+      <section>
+        <div class="two-col">
+          <div>
+            <p class="section-label">PILOT DEPLOYMENT</p>
+            <h2 style="margin-top:0;">Live in Pitogo, Quezon</h2>
+            <div style="margin-top:1em;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8em;">
+                <div class="stat-card light" style="padding:0.8em;">
+                  <div style="font-size:0.5em; opacity:0.5; font-weight:600; text-transform:uppercase;">Founded</div>
+                  <div style="font-size:0.85em; font-weight:800; color:var(--navy);">January 25, 1681</div>
+                </div>
+                <div class="stat-card light" style="padding:0.8em;">
+                  <div style="font-size:0.5em; opacity:0.5; font-weight:600; text-transform:uppercase;">Population</div>
+                  <div style="font-size:0.85em; font-weight:800; color:var(--navy);">22,499</div>
+                </div>
+                <div class="stat-card light" style="padding:0.8em;">
+                  <div style="font-size:0.5em; opacity:0.5; font-weight:600; text-transform:uppercase;">Barangays</div>
+                  <div style="font-size:0.85em; font-weight:800; color:var(--navy);">39</div>
+                </div>
+                <div class="stat-card light" style="padding:0.8em;">
+                  <div style="font-size:0.5em; opacity:0.5; font-weight:600; text-transform:uppercase;">Classification</div>
+                  <div style="font-size:0.85em; font-weight:800; color:var(--navy);">4th Income Class</div>
+                </div>
+              </div>
+              <p style="font-size:0.55em; opacity:0.5; margin-top:0.8em;">Province of Quezon &bull; CALABARZON (Region IV-A)</p>
+            </div>
+            <p class="fragment fade-up" style="font-size:0.65em; color:var(--gold); font-weight:600; margin-top:1em;">
+              Not a prototype. Live and deployed today.
+            </p>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/10_landing_hero_full.png" class="screenshot" style="max-height:55vh;" alt="Pitogo Landing Page">
+          </div>
+        </div>
+        <aside class="notes">This isn't a concept or a prototype. eSANGGUNI is deployed and running for the Municipality of Pitogo — a 4th class municipality with 22,499 residents across 39 barangays. Everything I'm about to show you is production software running today.</aside>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ACT IV: PRODUCT WALKTHROUGH (Slides 11-16)  -->
+      <!-- ============================================ -->
+
+      <!-- SLIDE 11: Landing Page -->
+      <section data-background-color="#f1f3f8">
+        <div style="text-align:center;">
+          <p class="section-label">PRODUCT WALKTHROUGH</p>
+          <h2 style="text-align:center;">Professional Municipal Website</h2>
+          <div class="fragment scale-in" style="margin-top:1em;">
+            <img src="screenshots/10_landing_hero_full.png" class="screenshot" style="max-height:55vh;" alt="Landing Page Hero">
+          </div>
+          <p style="font-size:0.55em; opacity:0.6; margin-top:0.8em;">The public face: professional, accessible, mobile-ready &mdash; featuring leadership directory, ordinance library, and AI citizen assistant.</p>
+        </div>
+        <aside class="notes">The public face of eSANGGUNI is a professional municipal website. Not a tech product — a proper government portal with the Philippine flag, municipal seal, and official hierarchy. Residents, officials, and visitors all see a credible institution.</aside>
+      </section>
+
+      <!-- SLIDE 12: Landing Page Sections -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">LANDING PAGE FEATURES</p>
+          <h2 style="text-align:center;">Complete Municipal Information Hub</h2>
+        </div>
+        <div class="grid-2x2" style="margin-top:1em;">
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/11_landing_about.png" class="screenshot-sm" style="height:28vh; object-fit:contain;" alt="About Section">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">About &amp; Municipal Facts</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/12_landing_leadership.png" class="screenshot-sm" style="height:28vh; object-fit:contain;" alt="Leadership Section">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">Sanggunian Leadership Directory</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/14_landing_ordinances.png" class="screenshot-sm" style="height:28vh; object-fit:contain;" alt="Ordinance Library">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">Public Ordinance Library (Searchable)</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/15_landing_activities.png" class="screenshot-sm" style="height:28vh; object-fit:contain;" alt="Activities Section">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">Sessions &amp; Activities</p>
+          </div>
+        </div>
+        <aside class="notes">The landing page is a complete public information system. About section with municipal facts. Full leadership directory with all SB members. A searchable ordinance library — citizens can browse published ordinances without signing in. And session schedules.</aside>
+      </section>
+
+      <!-- SLIDE 13: E.L.L.A. Demo -->
+      <section data-background-color="#eff6ff">
+        <div class="two-col wide-right">
+          <div>
+            <div class="module-badge ella">E.L.L.A.</div>
+            <h2 style="margin-top:0.5em; font-size:1.4em;">Legal Research<br>in 30 Seconds</h2>
+            <p style="font-size:0.6em; opacity:0.7; line-height:1.7;">
+              Ask any question about R.A. 7160 in natural language. Get complete answers with exact section citations.
+            </p>
+            <div style="margin-top:0.8em; background:white; border-radius:12px; padding:1em; border:1px solid rgba(37,99,235,0.2);">
+              <div style="font-size:0.55em; opacity:0.5; margin-bottom:0.4em;">Example:</div>
+              <div style="font-size:0.6em; font-style:italic; color:var(--blue);">"What are the powers of the Sangguniang Bayan regarding taxation?"</div>
+              <div style="font-size:0.55em; margin-top:0.5em; padding-top:0.5em; border-top:1px solid var(--blue-light);">
+                <strong>Answer cites:</strong> Section 129, 130, 447(a)(1)(i)
+              </div>
+            </div>
+            <div class="fragment fade-up" style="margin-top:1em; display:flex; gap:1em;">
+              <div style="text-align:center;">
+                <div style="font-size:0.5em; opacity:0.4; font-weight:600;">BEFORE</div>
+                <div style="font-size:0.8em; font-weight:700; color:var(--red);">3-5 Hours</div>
+              </div>
+              <div style="font-size:1.5em; color:var(--gold); align-self:center;">&rarr;</div>
+              <div style="text-align:center;">
+                <div style="font-size:0.5em; opacity:0.4; font-weight:600;">AFTER</div>
+                <div style="font-size:0.8em; font-weight:700; color:var(--green);">&lt;30 sec</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/04_ella_chat.png" class="screenshot" style="max-height:55vh;" alt="E.L.L.A. Chat">
+          </div>
+        </div>
+        <aside class="notes">E.L.L.A. — the legal research module. Instead of spending hours flipping through 536 sections, a kagawad types a natural language question and gets a complete answer with exact citations in under 30 seconds. Every answer references the actual section of law.</aside>
+      </section>
+
+      <!-- SLIDE 14: O.B.R.A. Demo -->
+      <section data-background-color="#f0fdf4">
+        <div class="two-col">
+          <div>
+            <div class="module-badge obra">O.B.R.A.</div>
+            <h2 style="margin-top:0.5em; font-size:1.4em;">Ordinance Drafting<br>Made Compliant</h2>
+            <p style="font-size:0.6em; opacity:0.7; line-height:1.7;">
+              A guided 4-step wizard that transforms any kagawad from blank page to compliant ordinance draft.
+            </p>
+            <div style="margin-top:1em;">
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.6em; margin:0.4em 0;">
+                <span style="background:var(--green); color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.6em; font-weight:800; flex-shrink:0;">1</span>
+                <span style="font-size:0.65em;"><strong>Choose Template</strong> &mdash; Tax, Regulatory, Appropriation, General</span>
+              </div>
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.6em; margin:0.4em 0;">
+                <span style="background:var(--green); color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.6em; font-weight:800; flex-shrink:0;">2</span>
+                <span style="font-size:0.65em;"><strong>Enter Details</strong> &mdash; Title, subject, key provisions</span>
+              </div>
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.6em; margin:0.4em 0;">
+                <span style="background:var(--green); color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.6em; font-weight:800; flex-shrink:0;">3</span>
+                <span style="font-size:0.65em;"><strong>Generate Draft</strong> &mdash; Full ordinance with WHEREAS clauses, R.A. 7160 citations</span>
+              </div>
+              <div class="fragment fade-up" style="display:flex; align-items:center; gap:0.6em; margin:0.4em 0;">
+                <span style="background:var(--green); color:white; width:28px; height:28px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.6em; font-weight:800; flex-shrink:0;">4</span>
+                <span style="font-size:0.65em;"><strong>Compliance Review</strong> &mdash; AI checks for ultra vires risks</span>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/05_obra_step1_templates.png" class="screenshot" style="max-height:50vh;" alt="O.B.R.A. Templates">
+          </div>
+        </div>
+        <aside class="notes">O.B.R.A. eliminates the blank page problem. Instead of hoping you get the ordinance structure right, the wizard guides you through four steps. And at the end, the AI reviews the draft for compliance — flagging any ultra vires risks before it reaches deliberation.</aside>
+      </section>
+
+      <!-- SLIDE 15: Y.A.L.A. Demo -->
+      <section data-background-color="#fffbeb">
+        <div class="two-col">
+          <div>
+            <div class="module-badge yala">Y.A.L.A.</div>
+            <h2 style="margin-top:0.5em; font-size:1.3em;">24/7 Citizen Access<br>in Plain Filipino</h2>
+            <p style="font-size:0.6em; opacity:0.7; line-height:1.7;">
+              Available directly on the landing page. No login, no appointment, no jargon.
+            </p>
+            <div style="margin-top:1em; background:white; border-radius:12px; padding:1em; border:1px solid rgba(217,119,6,0.2);">
+              <div style="font-size:0.55em; opacity:0.5; margin-bottom:0.5em;">Example conversation:</div>
+              <div style="background:var(--amber-light); padding:0.5em 0.8em; border-radius:8px 8px 8px 2px; font-size:0.6em; display:inline-block; margin:0.2em 0;">
+                "Paano kumuha ng business permit?"
+              </div>
+              <div style="background:var(--slate); padding:0.5em 0.8em; border-radius:8px 8px 2px 8px; font-size:0.55em; margin:0.3em 0; margin-left:1em; line-height:1.5;">
+                Magandang araw! Narito ang mga requirements para sa business permit sa Pitogo...
+              </div>
+            </div>
+            <p class="fragment fade-up" style="font-size:0.7em; font-weight:700; color:var(--amber); margin-top:1em;">
+              No appointment. No jargon. No office hours.
+            </p>
+          </div>
+          <div style="text-align:center;">
+            <div class="phone-frame" style="max-width:240px;">
+              <img src="screenshots/18_landing_mobile_hero.png" alt="Y.A.L.A. Mobile">
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Y.A.L.A. is the citizen-facing module. Available right on the landing page — a floating chat button. A citizen can ask about business permits at midnight on a Sunday and get a clear, helpful answer in Tagalog. No login. No appointment. No legal jargon.</aside>
+      </section>
+
+      <!-- SLIDE 16: Dashboard & Analytics -->
+      <section>
+        <div class="two-col wide-right">
+          <div>
+            <p class="section-label">STAFF PORTAL</p>
+            <h2 style="margin-top:0; font-size:1.5em;">Complete Dashboard</h2>
+            <div style="margin-top:1em; font-size:0.65em; line-height:2;">
+              <div class="fragment fade-up">&#9989; One-click access to all three AI modules</div>
+              <div class="fragment fade-up">&#9989; Knowledge base: <strong>920 indexed documents</strong></div>
+              <div class="fragment fade-up">&#9989; Personalized for each staff member</div>
+              <div class="fragment fade-up">&#9989; Y.A.L.A. analytics — track citizen queries</div>
+              <div class="fragment fade-up">&#9989; Ordinance library management</div>
+              <div class="fragment fade-up">&#9989; Role-based access control</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/03_dashboard.png" class="screenshot" style="max-height:55vh;" alt="Dashboard">
+          </div>
+        </div>
+        <aside class="notes">After staff log in, they see this dashboard. Three module cards with color-coding. Knowledge base stats showing the depth of legal coverage. Analytics to understand what citizens are asking about. All role-based — the Vice Mayor sees everything, members see what they need.</aside>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ACT V: WHY CHOOSE US (Slides 17-20)         -->
+      <!-- ============================================ -->
+
+      <!-- SLIDE 17: Competitive Landscape -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">COMPETITIVE LANDSCAPE</p>
+          <h2 style="text-align:center;">No Existing Solution Does This</h2>
+        </div>
+        <table class="comp-table" style="margin-top:1em;">
+          <thead>
+            <tr>
+              <th style="text-align:left;">Capability</th>
+              <th>eLGU (DICT)</th>
+              <th>T-BIMS (DILG)</th>
+              <th>Lawphil.net</th>
+              <th>ChatGPT</th>
+              <th class="highlight">eSANGGUNI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="fragment fade-up">
+              <td>AI Legal Intelligence</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="check">&#10003;</td>
+              <td class="check" style="font-weight:800;">&#10003;</td>
+            </tr>
+            <tr class="fragment fade-up">
+              <td>R.A. 7160 Grounded</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="partial">Read-only</td>
+              <td class="cross">&#10005;</td>
+              <td class="check" style="font-weight:800;">&#10003;</td>
+            </tr>
+            <tr class="fragment fade-up">
+              <td>Ordinance Drafting</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="partial">Generic</td>
+              <td class="check" style="font-weight:800;">&#10003;</td>
+            </tr>
+            <tr class="fragment fade-up">
+              <td>Compliance Review</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="check" style="font-weight:800;">&#10003;</td>
+            </tr>
+            <tr class="fragment fade-up">
+              <td>Citizen Chatbot (Filipino)</td>
+              <td class="partial">Partial</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="check" style="font-weight:800;">&#10003;</td>
+            </tr>
+            <tr class="fragment fade-up">
+              <td>LGU-Specific</td>
+              <td class="check">&#10003;</td>
+              <td class="partial">Brgy only</td>
+              <td class="cross">&#10005;</td>
+              <td class="cross">&#10005;</td>
+              <td class="check" style="font-weight:800;">&#10003;</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="bottom-text fragment fade-up" style="font-size:0.65em;"><strong style="color:var(--gold);">Zero AI legal platforms exist for Philippine LGUs. Until now.</strong></p>
+        <aside class="notes">We surveyed every existing tool. eLGU handles administrative tasks — no AI, no legal capability. T-BIMS is barangay-level only. Lawphil is read-only text. ChatGPT hallucinate section numbers. eSANGGUNI is the only platform with all six capabilities combined.</aside>
+      </section>
+
+      <!-- SLIDE 18: Before vs After -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">TRANSFORMATION</p>
+          <h2 style="text-align:center;">Before &amp; After eSANGGUNI</h2>
+        </div>
+        <div class="two-col" style="margin-top:1.5em;">
+          <div class="vs-col bad fragment fade-up">
+            <h3 style="color:var(--red);">&#10060; Current State</h3>
+            <ul style="list-style:none; padding:0;">
+              <li>&#8369;10,000&ndash;50,000 per legal consultation</li>
+              <li>3&ndash;5 hours per session on manual research</li>
+              <li>Risk of ultra vires ordinances &amp; COA disallowances</li>
+              <li>Citizens turned away after 5 PM</li>
+              <li>Knowledge lost every 3 years at term end</li>
+            </ul>
+          </div>
+          <div class="vs-col good fragment fade-up">
+            <h3 style="color:var(--green);">&#9989; With eSANGGUNI</h3>
+            <ul style="list-style:none; padding:0;">
+              <li><strong>&#8369;5,000/month</strong> &mdash; unlimited legal queries</li>
+              <li><strong>30-second</strong> cited legal research</li>
+              <li>AI compliance review on <strong>every</strong> draft</li>
+              <li><strong>24/7</strong> citizen access via Y.A.L.A.</li>
+              <li>Permanent institutional knowledge base</li>
+            </ul>
+          </div>
+        </div>
+        <aside class="notes">The transformation is stark. Hours become seconds. Risk becomes compliance. Office-hours-only becomes 24/7. Lost knowledge becomes a permanent system. And the cost? Less than a single legal consultation per month.</aside>
+      </section>
+
+      <!-- SLIDE 19: ROI and Investment -->
+      <section data-bg="dark" data-background-color="#1a2744">
+        <div style="text-align:center;">
+          <p class="section-label">INVESTMENT &amp; RETURN</p>
+          <h2 style="color:white;">The Economics</h2>
+          <div class="stat-grid" style="margin-top:1.5em;">
+            <div class="stat-card dark fragment fade-up">
+              <div class="stat-number" style="font-size:2em;">&#8369;5K</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Monthly Subscription</div>
+            </div>
+            <div class="stat-card dark fragment fade-up">
+              <div class="stat-number" style="font-size:2em;">&#8734;</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Queries Per Month</div>
+            </div>
+            <div class="stat-card dark fragment fade-up">
+              <div class="stat-number" style="font-size:2em;">24/7</div>
+              <div class="stat-label" style="color:rgba(255,255,255,0.6);">Availability</div>
+            </div>
+          </div>
+          <div class="fragment fade-up" style="margin-top:2em;">
+            <p style="font-size:0.7em; color:rgba(255,255,255,0.6);">Compare:</p>
+            <p class="emphasis-big" style="font-size:1.5em;">&#8369;5,000/month vs &#8369;50,000/consultation</p>
+            <p style="font-size:0.6em; color:rgba(255,255,255,0.5); font-style:italic; margin-top:0.5em;">One month of eSANGGUNI costs less than a single legal consultation.<br>Break-even from the very first query.</p>
+          </div>
+        </div>
+        <aside class="notes">The economics are simple. One legal consultation costs 10 to 50 thousand pesos and answers one question. eSANGGUNI costs 5,000 pesos per month and answers unlimited questions, 24/7. The ROI is immediate — break-even from the very first query.</aside>
+      </section>
+
+      <!-- SLIDE 20: Scalability -->
+      <section data-bg="dark" data-background-color="#111c33">
+        <div style="text-align:center;">
+          <p class="section-label">SCALABILITY</p>
+          <h2 style="color:white;">Built to Scale Nationally</h2>
+          <div style="max-width:650px; margin:1.5em auto; text-align:left;">
+            <div class="fragment fade-up" style="display:flex; align-items:flex-start; gap:1em; margin:1em 0;">
+              <span style="color:var(--gold); font-size:1.3em; flex-shrink:0;">&#9670;</span>
+              <div><strong style="color:white; font-size:0.75em;">Universal Legal Foundation</strong><br><span style="font-size:0.6em; opacity:0.6; color:white;">R.A. 7160 applies identically to all 1,488 municipalities</span></div>
+            </div>
+            <div class="fragment fade-up" style="display:flex; align-items:flex-start; gap:1em; margin:1em 0;">
+              <span style="color:var(--gold); font-size:1.3em; flex-shrink:0;">&#9670;</span>
+              <div><strong style="color:white; font-size:0.75em;">Configurable Per LGU</strong><br><span style="font-size:0.6em; opacity:0.6; color:white;">Change municipality name, members, branding &mdash; AI modules work identically</span></div>
+            </div>
+            <div class="fragment fade-up" style="display:flex; align-items:flex-start; gap:1em; margin:1em 0;">
+              <span style="color:var(--gold); font-size:1.3em; flex-shrink:0;">&#9670;</span>
+              <div><strong style="color:white; font-size:0.75em;">Add Local Ordinances</strong><br><span style="font-size:0.6em; opacity:0.6; color:white;">Index your municipality's own ordinances into the knowledge base</span></div>
+            </div>
+            <div class="fragment fade-up" style="display:flex; align-items:flex-start; gap:1em; margin:1em 0;">
+              <span style="color:var(--gold); font-size:1.3em; flex-shrink:0;">&#9670;</span>
+              <div><strong style="color:white; font-size:0.75em;">E-Governance Aligned</strong><br><span style="font-size:0.6em; opacity:0.6; color:white;">Supports R.A. 9485 (E-Governance Act) digital service mandates</span></div>
+            </div>
+          </div>
+          <p class="emphasis-big fragment fade-up" style="margin-top:0.5em;">1 pilot &rarr; 1,488 municipalities ready</p>
+        </div>
+        <aside class="notes">The architecture scales naturally. R.A. 7160 is the same for every municipality. To deploy for another LGU, we change configuration — name, seal, members. The AI, templates, and legal database all work identically. One pilot, 1,488 ready.</aside>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- ACT VI: THE ASK (Slides 21-24)              -->
+      <!-- ============================================ -->
+
+      <!-- SLIDE 21: Adoption Path -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">HOW TO GET STARTED</p>
+          <h2 style="text-align:center;">Three Steps to AI-Powered Governance</h2>
+        </div>
+        <div class="steps-flow" style="margin-top:1.5em;">
+          <div class="step-card fragment fade-up">
+            <div class="step-num">1</div>
+            <h3>Deploy</h3>
+            <p>Customize for your municipality. Your seal, your members, your branding. Go live with the public website and staff portal.</p>
+          </div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-card fragment fade-up">
+            <div class="step-num">2</div>
+            <h3>Expand</h3>
+            <p>Index your local ordinances. Train SB members and staff. Launch Y.A.L.A. citizen access on your official site.</p>
+          </div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-card fragment fade-up">
+            <div class="step-num">3</div>
+            <h3>Scale</h3>
+            <p>Provincial rollout across multiple municipalities. League of Municipalities partnership. Full digital governance.</p>
+          </div>
+        </div>
+        <p class="bottom-text fragment fade-up" style="font-size:0.65em; font-style:italic;">We handle the technology. You focus on governing.</p>
+        <aside class="notes">Getting started is straightforward. Step 1: we deploy for your municipality with your branding. Step 2: we index your local ordinances and train your staff. Step 3: scale across the province. We handle the technology — you focus on governing.</aside>
+      </section>
+
+      <!-- SLIDE 22: Roadmap -->
+      <section data-background-color="#f1f3f8">
+        <div style="text-align:center;">
+          <p class="section-label">ROADMAP</p>
+          <h2 style="text-align:center;">What's Next</h2>
+        </div>
+        <div class="timeline" style="margin-top:2em;">
+          <div class="timeline-node fragment fade-up">
+            <div class="timeline-dot active">NOW</div>
+            <h4>Q2 2026</h4>
+            <p>Pitogo Pilot Live<br>E.L.L.A. + O.B.R.A. + Y.A.L.A.</p>
+          </div>
+          <div class="timeline-node fragment fade-up">
+            <div class="timeline-dot">Q3</div>
+            <h4>Q3 2026</h4>
+            <p>Provincial Expansion<br>Quezon municipalities</p>
+          </div>
+          <div class="timeline-node fragment fade-up">
+            <div class="timeline-dot">Q4</div>
+            <h4>Q4 2026</h4>
+            <p>Enhanced AI<br>Jurisprudence + DILG opinions</p>
+          </div>
+          <div class="timeline-node fragment fade-up">
+            <div class="timeline-dot">27</div>
+            <h4>2027</h4>
+            <p>National Scale<br>DICT/DILG integration</p>
+          </div>
+        </div>
+        <aside class="notes">The roadmap: we're live now in Q2 2026. Q3 targets provincial expansion across Quezon. Q4 adds jurisprudence and DILG advisory opinions. 2027 is the national push with DICT and DILG partnership.</aside>
+      </section>
+
+      <!-- SLIDE 23: Security & Compliance -->
+      <section>
+        <p class="section-label">GOVERNANCE &amp; SECURITY</p>
+        <h2 style="margin-top:0;">Built for Government Standards</h2>
+        <div class="grid-2x2" style="margin-top:1.5em;">
+          <div class="module-card fragment fade-up" style="border-top:3px solid var(--blue);">
+            <h3 style="font-size:0.85em; color:var(--blue);">Data Privacy</h3>
+            <p style="font-size:0.6em;">Compliant with R.A. 10173 (Data Privacy Act). No citizen personal data stored. AI queries are not logged for training.</p>
+          </div>
+          <div class="module-card fragment fade-up" style="border-top:3px solid var(--green);">
+            <h3 style="font-size:0.85em; color:var(--green);">Access Control</h3>
+            <p style="font-size:0.6em;">Role-based authentication. Staff-only portal access. Audit trail for all AI-assisted drafts.</p>
+          </div>
+          <div class="module-card fragment fade-up" style="border-top:3px solid var(--amber);">
+            <h3 style="font-size:0.85em; color:var(--amber);">E-Governance Compliant</h3>
+            <p style="font-size:0.6em;">Aligned with R.A. 9485 (Anti-Red Tape) digital service delivery mandates. Citizen access 24/7.</p>
+          </div>
+          <div class="module-card fragment fade-up" style="border-top:3px solid var(--navy);">
+            <h3 style="font-size:0.85em; color:var(--navy);">Local Hosting Ready</h3>
+            <p style="font-size:0.6em;">Can be deployed on government infrastructure if required. No dependency on foreign servers for legal data.</p>
+          </div>
+        </div>
+        <aside class="notes">Security and compliance matter for government. We're aligned with the Data Privacy Act, role-based access, audit trails, and E-Governance mandates. The system can be deployed on government infrastructure if sovereignty requirements demand it.</aside>
+      </section>
+
+      <!-- SLIDE 24: Closing CTA -->
+      <section data-bg="hero" data-background-gradient="linear-gradient(135deg, #111c33 0%, #1a2744 40%, #2563eb 100%)" data-transition="zoom">
+        <div class="gold-line"></div>
+        <div style="text-align:center;">
+          <h1 style="font-size:3em; margin:0.1em 0;">eSANGGUNI</h1>
+          <p style="font-size:0.8em; opacity:0.85; font-weight:500;">AI-Powered Local Governance for Every Municipality</p>
+          <div class="gold-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+          <div style="margin-top:1.2em;">
+            <p style="font-size:1em; font-style:italic; color:var(--gold-light); font-weight:600;">
+              "Para sa bawat Sanggunian, para sa bawat mamamayan."
+            </p>
+            <p style="font-size:0.6em; opacity:0.5; margin-top:0.3em;">
+              For every Sanggunian, for every citizen.
+            </p>
+          </div>
+          <div style="margin-top:1.5em; display:flex; justify-content:center; gap:0.8em; flex-wrap:wrap;">
+            <span class="cta-pill">&#127760; <strong>Live Demo:</strong> pitogo.esangguni.ph</span>
+            <span class="cta-pill">&#128231; <strong>Contact:</strong> sb@pitogo.gov.ph</span>
+            <span class="cta-pill">&#128273; <strong>Demo Login:</strong> demo@pitogo.gov.ph / demo123</span>
+          </div>
+          <div class="fragment fade-up" style="margin-top:1.5em; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:1em 2em; display:inline-block;">
+            <p style="font-size:0.7em; color:white; margin:0; font-weight:600;">Next Step: Schedule a live walkthrough for your Sanggunian</p>
+            <p style="font-size:0.55em; color:rgba(255,255,255,0.6); margin:0.3em 0 0;">We'll demonstrate eSANGGUNI using your municipality's context</p>
+          </div>
+          <div class="flag-stripe" style="margin-top:1.2em;">
+            <span style="background:#0038A8;"></span>
+            <span style="background:#CE1126;"></span>
+            <span style="background:#FCD116;"></span>
+          </div>
+          <p style="font-size:0.42em; opacity:0.3; margin-top:0.5em;">Republic of the Philippines &bull; Municipality of Pitogo &bull; Province of Quezon &bull; CALABARZON</p>
+        </div>
+        <aside class="notes">eSANGGUNI is live today and ready for your municipality. The demo is open — try it now. Our ask is simple: let us schedule a live walkthrough for your Sanggunian. We'll demonstrate using your municipality's actual context. Para sa bawat Sanggunian, para sa bawat mamamayan. Thank you.</aside>
+      </section>
+
+    </div><!-- .slides -->
+  </div><!-- .reveal -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'slide',
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+      center: true,
+      showNotes: false,
+      pdfSeparateFragments: false,
+      width: 1280,
+      height: 720,
+      margin: 0.04
+    });
+
+    // Counter animation
+    function animateCounters(slide) {
+      const counters = slide.querySelectorAll('[data-count]');
+      counters.forEach(el => {
+        const target = parseInt(el.getAttribute('data-count'));
+        if (target === 0) { el.textContent = '0'; return; }
+        const duration = 1500;
+        const step = Math.ceil(target / (duration / 16));
+        let current = 0;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = current.toLocaleString();
+        }, 16);
+      });
+    }
+
+    Reveal.on('slidechanged', event => { animateCounters(event.currentSlide); });
+    Reveal.on('ready', event => { animateCounters(event.currentSlide); });
+  </script>
+</body>
+</html>

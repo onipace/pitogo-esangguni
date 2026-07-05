@@ -1,0 +1,95 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  binaryTargets   = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  citizen
+  staff
+  member
+  admin
+}
+
+enum ChatModule {
+  ella
+  yala
+}
+
+enum DraftStatus {
+  draft
+  reviewed
+  finalized
+}
+
+enum TemplateType {
+  tax
+  regulatory
+  appropriation
+  general
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  role         UserRole @default(citizen)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  chatSessions    ChatSession[]
+  ordinanceDrafts OrdinanceDraft[]
+
+  @@map("users")
+}
+
+model ChatSession {
+  id        String     @id @default(cuid())
+  userId    String     @map("user_id")
+  module    ChatModule
+  title     String     @default("New conversation")
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages ChatMessage[]
+
+  @@map("chat_sessions")
+}
+
+model ChatMessage {
+  id            String   @id @default(cuid())
+  chatSessionId String   @map("chat_session_id")
+  role          String   // "user" | "assistant"
+  content       String
+  citationsJson Json?    @map("citations_json")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  chatSession ChatSession @relation(fields: [chatSessionId], references: [id], onDelete: Cascade)
+
+  @@map("chat_messages")
+}
+
+model OrdinanceDraft {
+  id              String       @id @default(cuid())
+  userId          String       @map("user_id")
+  title           String
+  templateType    TemplateType @map("template_type")
+  detailsJson     Json?        @map("details_json")
+  content         String
+  status          DraftStatus  @default(draft)
+  complianceScore Int?         @map("compliance_score")
+  reviewResultJson Json?       @map("review_result_json")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ordinance_drafts")
+}

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eSANGGUNI — Walkthrough Demo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/theme/white.min.css">
+  <style>
+    :root {
+      --navy: #1a2744;
+      --navy-deep: #111c33;
+      --navy-light: #2a3f5f;
+      --gold: #c4a035;
+      --gold-light: #e8d490;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --slate: #f1f3f8;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --shadow-gov: 0 4px 24px -4px rgba(26,39,68,0.18);
+      --shadow-gov-lg: 0 12px 40px -8px rgba(26,39,68,0.25);
+    }
+
+    .reveal {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+    }
+    .reveal h1, .reveal h2, .reveal h3 {
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+    }
+    .reveal h1 { font-size: 2.5em; }
+    .reveal h2 { font-size: 1.8em; }
+    .reveal h3 { font-size: 1.2em; font-weight: 700; }
+    .reveal p { line-height: 1.6; }
+    .reveal section { text-align: left; overflow: hidden; }
+
+    .reveal .slides section[data-bg="hero"] { color: white; }
+    .reveal .slides section[data-bg="hero"] h1,
+    .reveal .slides section[data-bg="hero"] h2,
+    .reveal .slides section[data-bg="hero"] h3 { color: white; }
+    .reveal .slides section[data-bg="dark"] { color: white; }
+    .reveal .slides section[data-bg="dark"] h1,
+    .reveal .slides section[data-bg="dark"] h2,
+    .reveal .slides section[data-bg="dark"] h3 { color: white; }
+
+    .gold-line { height: 3px; background: linear-gradient(135deg, #c4a035, #d4b84a); width: 100%; position: absolute; top: 0; left: 0; z-index: 10; }
+    .section-label { font-size: 0.6em; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5em; }
+    [data-bg="dark"] .section-label, [data-bg="hero"] .section-label { color: var(--gold); }
+
+    .gold-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 1em 0; }
+    .gold-divider .line { height: 1px; width: 48px; background: rgba(196,160,53,0.5); }
+    .gold-divider .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); opacity: 0.7; }
+
+    .screenshot { border-radius: 12px; box-shadow: var(--shadow-gov-lg); max-height: 65vh; width: auto; object-fit: contain; }
+    .screenshot-sm { border-radius: 8px; box-shadow: var(--shadow-gov); width: 100%; height: auto; object-fit: cover; }
+
+    .phone-frame { background: #000; border-radius: 28px; padding: 8px; display: inline-block; box-shadow: var(--shadow-gov-lg); max-width: 200px; }
+    .phone-frame img { border-radius: 20px; width: 100%; display: block; }
+
+    .module-badge { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.3em 1em; border-radius: 50px; font-size: 0.6em; font-weight: 700; }
+    .module-badge.ella { background: rgba(37,99,235,0.1); color: var(--blue); }
+    .module-badge.obra { background: var(--green-light); color: var(--green); }
+    .module-badge.yala { background: var(--amber-light); color: var(--amber); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5em; align-items: center; text-align: left; }
+    .two-col.wide-left { grid-template-columns: 1.2fr 0.8fr; }
+    .two-col.wide-right { grid-template-columns: 0.8fr 1.2fr; }
+    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; }
+
+    .demo-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1em;
+      margin: 0.8em 0;
+      padding: 0.6em 0.8em;
+      background: var(--slate);
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+    }
+    .demo-step .step-num {
+      background: var(--gold);
+      color: var(--navy-deep);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65em; font-weight: 800;
+      flex-shrink: 0;
+    }
+    .demo-step .step-content { font-size: 0.6em; line-height: 1.6; }
+    .demo-step .step-content strong { color: var(--navy); }
+
+    .callout-box {
+      background: white;
+      border: 1px solid var(--blue-light);
+      border-radius: 12px;
+      padding: 1em;
+      margin: 0.5em 0;
+      box-shadow: var(--shadow-gov);
+    }
+    .callout-box.highlight { border-color: var(--gold); border-width: 2px; }
+
+    .timing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      background: var(--navy);
+      color: white;
+      padding: 0.3em 0.8em;
+      border-radius: 50px;
+      font-size: 0.5em;
+      font-weight: 700;
+    }
+
+    .flag-stripe { display: flex; height: 4px; width: 120px; margin: 1.5em auto 0; border-radius: 2px; overflow: hidden; }
+    .flag-stripe span { flex: 1; }
+
+    .cta-pill { display: inline-flex; align-items: center; gap: 0.5em; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; padding: 0.6em 1.5em; font-size: 0.65em; color: white; backdrop-filter: blur(4px); margin: 0.3em; }
+    .cta-pill strong { color: var(--gold-light); }
+
+    @media print {
+      .reveal section[data-background-color], .reveal section[data-background-gradient] { background: white !important; color: var(--navy) !important; }
+      .reveal section[data-background-color] h1, .reveal section[data-background-gradient] h1 { color: var(--navy) !important; }
+      .screenshot, .screenshot-sm { box-shadow: none; border: 1px solid #ddd; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 1: Title -->
+      <section data-bg="hero" data-background-gradient="linear-gradient(135deg, #1e3355 0%, #2a4a7a 35%, #4a80c4 70%, #6fa3e0 100%)" data-transition="zoom">
+        <div class="gold-line"></div>
+        <div style="text-align:center;">
+          <p class="section-label" style="letter-spacing:0.25em; font-size:0.55em;">WALKTHROUGH DEMO</p>
+          <h1 style="font-size:3em; margin:0.1em 0;">eSANGGUNI</h1>
+          <p style="font-size:0.8em; opacity:0.85; font-weight:500;">Complete Feature Walkthrough &amp; Landing Page Demo</p>
+          <div class="gold-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+          <p style="font-size:0.6em; opacity:0.5; margin-top:0.5em;">Municipality of Pitogo, Province of Quezon</p>
+          <div style="margin-top:1.5em;">
+            <span class="timing-badge" style="background:var(--gold); color:var(--navy-deep);">Total Duration: ~5 minutes</span>
+          </div>
+          <div class="flag-stripe" style="margin-top:1em;">
+            <span style="background:#0038A8;"></span>
+            <span style="background:#CE1126;"></span>
+            <span style="background:#FCD116;"></span>
+          </div>
+        </div>
+        <aside class="notes">Welcome to the eSANGGUNI walkthrough demo. This presentation covers every major feature of the platform — from the public landing page to the three AI modules. Follow along as we demonstrate the complete user experience.</aside>
+      </section>
+
+      <!-- SLIDE 2: Landing Page Hero -->
+      <section>
+        <div class="two-col wide-right">
+          <div>
+            <p class="section-label">LANDING PAGE</p>
+            <span class="timing-badge">Section 1 of 6</span>
+            <h2 style="margin-top:0.5em; font-size:1.5em;">The Public Face</h2>
+            <p style="font-size:0.6em; opacity:0.7; line-height:1.7; margin-top:0.5em;">
+              The landing page serves as the official web presence of the Sangguniang Bayan ng Pitogo. It's the first thing citizens, officials, and visitors see.
+            </p>
+            <div style="margin-top:1em;">
+              <div class="demo-step fragment fade-up">
+                <div class="step-num">1</div>
+                <div class="step-content"><strong>Navigate to pitogo.esangguni.ph</strong><br>The hero section displays the municipal seal, "Sangguniang Bayan ng Pitogo" heading, and two call-to-action buttons.</div>
+              </div>
+              <div class="demo-step fragment fade-up">
+                <div class="step-num">2</div>
+                <div class="step-content"><strong>Note the sticky navigation</strong><br>Scroll-aware navbar transitions from transparent to solid white. Links: About, Leadership, eSANGGUNI, Ordinances, Contact.</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/10_landing_hero_full.png" class="screenshot" style="max-height:55vh;" alt="Landing Hero">
+          </div>
+        </div>
+        <aside class="notes">This is the landing page at pitogo.esangguni.ph. Note the professional government design — Philippine flag accent, official seal, proper institutional hierarchy. The navigation is scroll-aware and the hero prominently features the Sangguniang Bayan name.</aside>
+      </section>
+
+      <!-- SLIDE 3: About & Leadership -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">LANDING PAGE</p>
+          <h2 style="text-align:center; font-size:1.5em;">About &amp; Leadership Sections</h2>
+        </div>
+        <div class="grid-2x2" style="margin-top:1em;">
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/11_landing_about.png" class="screenshot-sm" style="height:30vh; object-fit:contain;" alt="About Section">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">About Section — Municipal facts &amp; quick stats</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/12_landing_leadership.png" class="screenshot-sm" style="height:30vh; object-fit:contain;" alt="Leadership Section">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">Leadership — Vice Mayor, Councilors, Ex-Officio</p>
+          </div>
+        </div>
+        <div style="margin-top:1em;">
+          <div class="demo-step fragment fade-up">
+            <div class="step-num">3</div>
+            <div class="step-content"><strong>Scroll to About section</strong> — Shows founding date (1681), population (22,499), 39 barangays, land area, income classification. Data sourced from JSON CMS.</div>
+          </div>
+          <div class="demo-step fragment fade-up">
+            <div class="step-num">4</div>
+            <div class="step-content"><strong>Leadership section</strong> — Vice Mayor prominently featured, followed by 8 councilors in grid, ex-officio members, and SB Secretary. Each with initials avatar and committee badge.</div>
+          </div>
+        </div>
+        <aside class="notes">The About section displays key municipal facts — Founded 1681, population 22,499, 39 barangays. The Leadership section shows the full Sanggunian hierarchy — Vice Mayor as presiding officer prominently featured, followed by 8 councilors, ex-officio members, and the SB Secretary. All from a CMS that staff can update.</aside>
+      </section>
+
+      <!-- SLIDE 4: Platform Section & Ordinances -->
+      <section>
+        <div style="text-align:center;">
+          <p class="section-label">LANDING PAGE</p>
+          <h2 style="text-align:center; font-size:1.5em;">eSANGGUNI Platform &amp; Ordinance Library</h2>
+        </div>
+        <div class="grid-2x2" style="margin-top:1em;">
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/13_landing_platform.png" class="screenshot-sm" style="height:30vh; object-fit:contain;" alt="Platform Section">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">eSANGGUNI — Three AI module cards</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/14_landing_ordinances.png" class="screenshot-sm" style="height:30vh; object-fit:contain;" alt="Ordinance Library">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.4em; opacity:0.7;">Public Ordinance Library — Searchable</p>
+          </div>
+        </div>
+        <div style="margin-top:1em;">
+          <div class="demo-step fragment fade-up">
+            <div class="step-num">5</div>
+            <div class="step-content"><strong>Platform section</strong> — Introduces E.L.L.A., O.B.R.A., Y.A.L.A. with icons and descriptions. "Staff Login" button links to the auth portal.</div>
+          </div>
+          <div class="demo-step fragment fade-up">
+            <div class="step-num">6</div>
+            <div class="step-content"><strong>Ordinance Library</strong> — Public access (no login). Search bar + year filter. Shows ordinance title, number, date. Citizens can browse published ordinances freely.</div>
+          </div>
+        </div>
+        <aside class="notes">The platform section introduces the three AI modules with clear descriptions. Below it, the public Ordinance Library lets citizens search and browse ordinances without any login — full transparency. Search by keyword or filter by year.</aside>
+      </section>
+
+      <!-- SLIDE 5: Footer, Contact, Mobile -->
+      <section data-background-color="#f1f3f8">
+        <div style="text-align:center;">
+          <p class="section-label">LANDING PAGE</p>
+          <h2 style="text-align:center; font-size:1.5em;">Contact, Footer &amp; Mobile Experience</h2>
+        </div>
+        <div style="display:flex; justify-content:center; gap:2em; margin-top:1.5em; align-items:flex-end;">
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/16_landing_contact.png" class="screenshot-sm" style="height:25vh; width:auto; object-fit:contain;" alt="Contact Section">
+            <p style="font-size:0.45em; font-weight:600; margin-top:0.4em; opacity:0.7;">Contact &amp; Municipal Info</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <div class="phone-frame" style="max-width:140px;">
+              <img src="screenshots/18_landing_mobile_hero.png" alt="Mobile Hero">
+            </div>
+            <p style="font-size:0.45em; font-weight:600; margin-top:0.4em; opacity:0.7;">Mobile Hero</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <div class="phone-frame" style="max-width:140px;">
+              <img src="screenshots/19_landing_mobile_leadership.png" alt="Mobile Leadership">
+            </div>
+            <p style="font-size:0.45em; font-weight:600; margin-top:0.4em; opacity:0.7;">Mobile Leadership</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <div class="phone-frame" style="max-width:140px;">
+              <img src="screenshots/20_landing_mobile_menu.png" alt="Mobile Menu">
+            </div>
+            <p style="font-size:0.45em; font-weight:600; margin-top:0.4em; opacity:0.7;">Mobile Nav</p>
+          </div>
+        </div>
+        <div style="margin-top:1em;">
+          <div class="demo-step fragment fade-up">
+            <div class="step-num">7</div>
+            <div class="step-content"><strong>Fully responsive</strong> — Works on desktop, tablet, and phone. Navigation collapses to hamburger menu. Content stacks vertically. Accessible from any device.</div>
+          </div>
+        </div>
+        <aside class="notes">The site is fully responsive. On phones, the navigation becomes a hamburger menu, content stacks vertically, and everything remains readable. This is critical because many citizens will access via mobile phones.</aside>
+      </section>
+
+      <!-- SLIDE 6: Sign-In -->
+      <section>
+        <div class="two-col">
+          <div>
+            <p class="section-label">STAFF ACCESS</p>
+            <span class="timing-badge">Section 2 of 6</span>
+            <h2 style="margin-top:0.5em; font-size:1.5em;">Sign In to Portal</h2>
+            <p style="font-size:0.6em; opacity:0.7; line-height:1.7;">
+              Staff and SB members access the AI tools through a secured login. Role-based access ensures appropriate permissions.
+            </p>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">8</div>
+              <div class="step-content"><strong>Click "Staff Login"</strong> on the landing page navbar or platform section CTA button.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">9</div>
+              <div class="step-content"><strong>Enter demo credentials:</strong><br>Email: demo@pitogo.gov.ph<br>Password: demo123</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">10</div>
+              <div class="step-content"><strong>Redirected to Dashboard</strong> — personalized welcome, module cards, knowledge base stats.</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/02_sign_in.png" class="screenshot" style="max-height:55vh;" alt="Sign In Page">
+          </div>
+        </div>
+        <aside class="notes">Click Staff Login on the landing page. Enter the demo credentials — demo@pitogo.gov.ph with password demo123. After authentication, you're redirected to the personalized dashboard showing all three AI modules.</aside>
+      </section>
+
+      <!-- SLIDE 7: Dashboard -->
+      <section>
+        <div class="two-col wide-right">
+          <div>
+            <p class="section-label">STAFF PORTAL</p>
+            <span class="timing-badge">Section 3 of 6</span>
+            <h2 style="margin-top:0.5em; font-size:1.5em;">Dashboard Overview</h2>
+            <p style="font-size:0.6em; opacity:0.7; line-height:1.7;">
+              The central hub showing all available AI modules and knowledge base statistics.
+            </p>
+            <div class="callout-box fragment fade-up">
+              <p style="font-size:0.6em; margin:0; font-weight:600;">Knowledge Base Stats:</p>
+              <div style="display:flex; gap:1em; margin-top:0.5em;">
+                <div style="text-align:center;">
+                  <div style="font-size:1.2em; font-weight:800; color:var(--blue);">536</div>
+                  <div style="font-size:0.45em; opacity:0.6;">R.A. 7160</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="font-size:1.2em; font-weight:800; color:var(--green);">349</div>
+                  <div style="font-size:0.45em; opacity:0.6;">Ordinances</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="font-size:1.2em; font-weight:800; color:var(--amber);">920</div>
+                  <div style="font-size:0.45em; opacity:0.6;">Total Docs</div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">11</div>
+              <div class="step-content"><strong>Dashboard shows three module cards</strong> — E.L.L.A. (blue), O.B.R.A. (green), Y.A.L.A. (amber). Click any to enter that module.</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/03_dashboard.png" class="screenshot" style="max-height:55vh;" alt="Dashboard">
+          </div>
+        </div>
+        <aside class="notes">The dashboard gives you the big picture. Three color-coded module cards for immediate access. Knowledge base stats confirm: 536 R.A. 7160 sections, 349 local ordinances, 920 total indexed documents. Click any module to start working.</aside>
+      </section>
+
+      <!-- SLIDE 8: E.L.L.A. Deep Dive -->
+      <section data-background-color="#eff6ff">
+        <div class="two-col wide-right">
+          <div>
+            <div class="module-badge ella">E.L.L.A.</div>
+            <span class="timing-badge" style="margin-left:0.5em;">Section 4 of 6</span>
+            <h2 style="margin-top:0.5em; font-size:1.4em;">Legal Research<br>Assistant</h2>
+            <p style="font-size:0.55em; opacity:0.7; line-height:1.7;">
+              The Electronic Legal Legislative Assistant provides instant answers to any question about R.A. 7160.
+            </p>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">12</div>
+              <div class="step-content"><strong>Click "Open E.L.L.A."</strong> from the dashboard.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">13</div>
+              <div class="step-content"><strong>Type a question:</strong> "What are the powers of the Sangguniang Bayan regarding taxation?"</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">14</div>
+              <div class="step-content"><strong>Observe the response:</strong> Comprehensive answer with citations to Sections 129, 130, 447. Each section reference is verifiable.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">15</div>
+              <div class="step-content"><strong>Key feature:</strong> Source citations panel shows exactly which R.A. 7160 sections were used to generate the answer.</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/04_ella_chat.png" class="screenshot" style="max-height:55vh;" alt="E.L.L.A. Chat">
+          </div>
+        </div>
+        <aside class="notes">Click E.L.L.A. from the dashboard. Type your question in natural language — for example, "What are the powers of the Sangguniang Bayan regarding taxation?" Within seconds, you get a comprehensive answer citing Sections 129, 130, and 447. Every citation is verifiable.</aside>
+      </section>
+
+      <!-- SLIDE 9: O.B.R.A. Wizard -->
+      <section data-background-color="#f0fdf4">
+        <div style="text-align:center;">
+          <div class="module-badge obra">O.B.R.A.</div>
+          <span class="timing-badge" style="margin-left:0.5em;">Section 5 of 6</span>
+          <h2 style="text-align:center; margin-top:0.5em; font-size:1.4em;">Ordinance Drafting Wizard</h2>
+        </div>
+        <div class="grid-2x2" style="margin-top:1em;">
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/05_obra_step1_templates.png" class="screenshot-sm" style="height:25vh; object-fit:contain;" alt="Step 1">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.3em;"><span style="color:var(--green);">Step 1:</span> Choose Template</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/06_obra_step2_details.png" class="screenshot-sm" style="height:25vh; object-fit:contain;" alt="Step 2">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.3em;"><span style="color:var(--green);">Step 2:</span> Enter Details</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/07_obra_step3_generate.png" class="screenshot-sm" style="height:25vh; object-fit:contain;" alt="Step 3">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.3em;"><span style="color:var(--green);">Step 3:</span> AI Generates Draft</p>
+          </div>
+          <div class="fragment fade-up" style="text-align:center;">
+            <img src="screenshots/08_obra_review_tab.png" class="screenshot-sm" style="height:25vh; object-fit:contain;" alt="Step 4">
+            <p style="font-size:0.5em; font-weight:600; margin-top:0.3em;"><span style="color:var(--green);">Step 4:</span> Compliance Review</p>
+          </div>
+        </div>
+        <aside class="notes">O.B.R.A. walks you through four steps. Step 1: choose from Tax, Regulatory, Appropriation, or General templates. Step 2: fill in title, subject, key provisions. Step 3: click Generate and the AI produces a full ordinance. Step 4: compliance review checks for ultra vires risks.</aside>
+      </section>
+
+      <!-- SLIDE 10: O.B.R.A. Steps Detail -->
+      <section>
+        <div class="two-col">
+          <div>
+            <div class="module-badge obra">O.B.R.A.</div>
+            <h2 style="margin-top:0.5em; font-size:1.3em;">Step-by-Step Demo</h2>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">16</div>
+              <div class="step-content"><strong>Click "Open O.B.R.A."</strong> from the dashboard.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">17</div>
+              <div class="step-content"><strong>Select "Tax Ordinance"</strong> template from the four options.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">18</div>
+              <div class="step-content"><strong>Fill in details:</strong><br>Title: "Municipal Business Tax Ordinance"<br>Subject: "business tax rates"<br>Provisions: "graduated rates based on gross receipts"</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">19</div>
+              <div class="step-content"><strong>Click "Generate Draft"</strong> — observe the AI generating a complete ordinance with WHEREAS clauses, sections, penal provisions, and R.A. 7160 citations.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">20</div>
+              <div class="step-content"><strong>Switch to "Review Existing"</strong> tab to paste any existing draft for compliance scoring.</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/07_obra_step3_generate.png" class="screenshot" style="max-height:55vh;" alt="O.B.R.A. Generated Draft">
+          </div>
+        </div>
+        <aside class="notes">Here's the detailed flow. Click O.B.R.A., select Tax Ordinance template, fill in the details — title, subject, provisions. Click Generate and watch the AI produce a properly structured ordinance. The Review tab also lets you paste existing drafts for compliance checking.</aside>
+      </section>
+
+      <!-- SLIDE 11: Y.A.L.A. -->
+      <section data-background-color="#fffbeb">
+        <div class="two-col">
+          <div>
+            <div class="module-badge yala">Y.A.L.A.</div>
+            <span class="timing-badge" style="margin-left:0.5em;">Section 6 of 6</span>
+            <h2 style="margin-top:0.5em; font-size:1.3em;">Citizen Assistant</h2>
+            <p style="font-size:0.55em; opacity:0.7; line-height:1.7;">
+              The public-facing chatbot available directly on the landing page. No login required.
+            </p>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">21</div>
+              <div class="step-content"><strong>Go to landing page</strong> — notice the floating amber chat button (bottom-right).</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">22</div>
+              <div class="step-content"><strong>Click the chat button</strong> — Y.A.L.A. widget opens with welcome message.</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">23</div>
+              <div class="step-content"><strong>Type:</strong> "Paano kumuha ng business permit?"</div>
+            </div>
+            <div class="demo-step fragment fade-up">
+              <div class="step-num">24</div>
+              <div class="step-content"><strong>Observe:</strong> Response in conversational Tagalog with clear requirements and steps. No legal jargon.</div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <img src="screenshots/09_yala_analytics.png" class="screenshot" style="max-height:50vh;" alt="Y.A.L.A. Analytics">
+          </div>
+        </div>
+        <aside class="notes">Y.A.L.A. lives on the landing page as a floating chat button. Click it, type any question in Filipino or English — like "Paano kumuha ng business permit?" — and get a friendly, jargon-free response. Staff can also view Y.A.L.A. analytics to see what citizens are asking most.</aside>
+      </section>
+
+      <!-- SLIDE 12: Summary & Key Takeaways -->
+      <section data-bg="dark" data-background-color="#1a2744">
+        <div style="text-align:center;">
+          <p class="section-label">WALKTHROUGH SUMMARY</p>
+          <h2 style="color:white;">What You've Seen</h2>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1em; margin-top:1.5em; max-width:700px; margin-left:auto; margin-right:auto;">
+            <div class="fragment fade-up" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:1em; text-align:left;">
+              <div style="font-size:0.6em; color:var(--gold); font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">Landing Page</div>
+              <ul style="font-size:0.55em; color:rgba(255,255,255,0.7); margin-top:0.5em; padding-left:1em; line-height:1.8;">
+                <li>Professional municipal website</li>
+                <li>Leadership directory</li>
+                <li>Public ordinance library</li>
+                <li>Mobile responsive</li>
+              </ul>
+            </div>
+            <div class="fragment fade-up" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:1em; text-align:left;">
+              <div style="font-size:0.6em; color:var(--blue); font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">E.L.L.A.</div>
+              <ul style="font-size:0.55em; color:rgba(255,255,255,0.7); margin-top:0.5em; padding-left:1em; line-height:1.8;">
+                <li>Natural language legal queries</li>
+                <li>R.A. 7160 section citations</li>
+                <li>30-second response time</li>
+                <li>Verifiable sources</li>
+              </ul>
+            </div>
+            <div class="fragment fade-up" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:1em; text-align:left;">
+              <div style="font-size:0.6em; color:var(--green); font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">O.B.R.A.</div>
+              <ul style="font-size:0.55em; color:rgba(255,255,255,0.7); margin-top:0.5em; padding-left:1em; line-height:1.8;">
+                <li>4-step guided wizard</li>
+                <li>4 ordinance templates</li>
+                <li>AI-generated drafts</li>
+                <li>Compliance review scoring</li>
+              </ul>
+            </div>
+            <div class="fragment fade-up" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:1em; text-align:left;">
+              <div style="font-size:0.6em; color:var(--amber); font-weight:700; text-transform:uppercase; letter-spacing:0.1em;">Y.A.L.A.</div>
+              <ul style="font-size:0.55em; color:rgba(255,255,255,0.7); margin-top:0.5em; padding-left:1em; line-height:1.8;">
+                <li>No login required</li>
+                <li>Filipino &amp; English</li>
+                <li>24/7 availability</li>
+                <li>Staff analytics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">Let me summarize what you've seen. A professional landing page that serves as your official web presence. E.L.L.A. for 30-second legal research with citations. O.B.R.A. for guided ordinance drafting with compliance review. And Y.A.L.A. for 24/7 citizen access in Filipino.</aside>
+      </section>
+
+      <!-- SLIDE 13: Try It Now -->
+      <section data-bg="hero" data-background-gradient="linear-gradient(135deg, #111c33 0%, #1a2744 40%, #2563eb 100%)" data-transition="zoom">
+        <div class="gold-line"></div>
+        <div style="text-align:center;">
+          <h1 style="font-size:2.5em; margin:0.1em 0;">Try It Yourself</h1>
+          <div class="gold-divider"><div class="line"></div><div class="dot"></div><div class="line"></div></div>
+          <div style="margin-top:1.5em; display:flex; justify-content:center; gap:0.8em; flex-wrap:wrap;">
+            <span class="cta-pill">&#127760; <strong>Landing Page:</strong> pitogo.esangguni.ph</span>
+            <span class="cta-pill">&#128273; <strong>Demo Login:</strong> demo@pitogo.gov.ph / demo123</span>
+          </div>
+          <div style="margin-top:1.5em; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:1.2em 2em; display:inline-block; text-align:left;">
+            <p style="font-size:0.65em; color:white; margin:0 0 0.5em; font-weight:700;">Quick Actions to Try:</p>
+            <ol style="font-size:0.6em; color:rgba(255,255,255,0.8); margin:0; padding-left:1.2em; line-height:2;">
+              <li>Browse the Ordinance Library (no login needed)</li>
+              <li>Ask Y.A.L.A.: "Paano kumuha ng business permit?"</li>
+              <li>Log in and ask E.L.L.A. about taxation powers</li>
+              <li>Draft a Tax Ordinance with O.B.R.A.</li>
+            </ol>
+          </div>
+          <p style="font-size:0.8em; font-style:italic; color:var(--gold-light); font-weight:600; margin-top:1.5em;">
+            "Para sa bawat Sanggunian, para sa bawat mamamayan."
+          </p>
+          <div class="flag-stripe" style="margin-top:1em;">
+            <span style="background:#0038A8;"></span>
+            <span style="background:#CE1126;"></span>
+            <span style="background:#FCD116;"></span>
+          </div>
+        </div>
+        <aside class="notes">The demo is live right now. Visit pitogo.esangguni.ph to see the landing page. Try Y.A.L.A. without logging in. Log in with the demo credentials and explore E.L.L.A. and O.B.R.A. eSANGGUNI — para sa bawat Sanggunian, para sa bawat mamamayan. Thank you.</aside>
+      </section>
+
+    </div><!-- .slides -->
+  </div><!-- .reveal -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      transition: 'slide',
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+      center: true,
+      showNotes: false,
+      pdfSeparateFragments: false,
+      width: 1280,
+      height: 720,
+      margin: 0.04
+    });
+  </script>
+</body>
+</html>

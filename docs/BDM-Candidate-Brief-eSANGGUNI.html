@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>eSANGGUNI — Business Development Manager Brief</title>
+<style>
+  :root{
+    --navy:#0B2545;
+    --navy-deep:#061635;
+    --navy-light:#13315C;
+    --gold:#C9A24A;
+    --gold-light:#F2E5C2;
+    --blue:#1E5C9C;
+    --blue-light:#DCE7F2;
+    --slate:#F4F6FA;
+    --ink:#0F1B2D;
+    --muted:#5C6A82;
+    --line:#E2E8F0;
+    --good:#0F766E;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;color:var(--ink);font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{ size:A4; margin:0; }
+  .page{
+    width:210mm; height:297mm;
+    padding:14mm 14mm 12mm 14mm;
+    background:#fff;
+    page-break-after:always;
+    position:relative;
+    overflow:hidden;
+  }
+  .page:last-child{page-break-after:auto;}
+
+  /* Top branding band */
+  .brand-band{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:8px;border-bottom:2px solid var(--gold);
+  }
+  .brand-left{display:flex;align-items:center;gap:10px}
+  .brand-name{font-size:14px;font-weight:800;color:var(--navy);letter-spacing:.5px}
+  .brand-sub{font-size:9.5px;color:var(--muted);margin-top:1px;letter-spacing:.4px;text-transform:uppercase}
+  .brand-right{font-size:9.5px;color:var(--muted);text-align:right;letter-spacing:.4px;text-transform:uppercase}
+
+  /* Hero */
+  .hero{
+    margin-top:10px;
+    background:linear-gradient(135deg,var(--navy-deep) 0%, var(--navy) 100%);
+    color:#fff;border-radius:10px;padding:14px 16px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 200px at 90% -20%, rgba(201,162,74,.25), transparent 60%);
+  }
+  .eyebrow{font-size:9px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;font-weight:700}
+  .h1{font-size:20px;font-weight:800;margin:4px 0 4px;line-height:1.2}
+  .lede{font-size:10.5px;line-height:1.5;color:#E6EBF3;max-width:170mm}
+  .badges{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .badge{font-size:8.5px;background:rgba(255,255,255,.10);border:1px solid rgba(201,162,74,.45);color:#fff;padding:3px 8px;border-radius:999px;letter-spacing:.3px}
+
+  /* Section heading */
+  .h2{font-size:12px;font-weight:800;color:var(--navy);margin:12px 0 6px;letter-spacing:.4px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .h2::before{content:"";width:14px;height:2px;background:var(--gold);display:inline-block;border-radius:2px}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .card{
+    border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;
+  }
+  .card.tinted{background:var(--slate)}
+  .card .ttl{font-size:10.5px;font-weight:800;color:var(--navy);margin-bottom:3px}
+  .card .desc{font-size:9.5px;color:var(--muted);line-height:1.45}
+  .module .tag{display:inline-block;font-size:8px;font-weight:700;letter-spacing:.18em;color:var(--blue);background:var(--blue-light);padding:2px 6px;border-radius:999px;margin-bottom:4px;text-transform:uppercase}
+  .module.gold .tag{color:#8a6d22;background:var(--gold-light)}
+  .module.green .tag{color:#0b5e57;background:#D7F1EE}
+
+  ul.tight{margin:4px 0 0 14px;padding:0}
+  ul.tight li{font-size:9.5px;color:var(--ink);line-height:1.45;margin-bottom:2px}
+  .muted{color:var(--muted)}
+
+  /* Stats row */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+  .stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;background:#fff}
+  .stat .num{font-size:16px;font-weight:800;color:var(--navy);line-height:1}
+  .stat .lbl{font-size:8.5px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.3px}
+
+  /* Page footer */
+  .pg-footer{
+    position:absolute;left:14mm;right:14mm;bottom:8mm;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:8.5px;color:var(--muted);letter-spacing:.3px
+  }
+  .divider{height:1px;background:var(--line);margin:10px 0}
+
+  /* Highlight box */
+  .quote{
+    border-left:3px solid var(--gold);background:var(--slate);
+    padding:8px 10px;font-size:10px;color:var(--ink);line-height:1.5;border-radius:0 6px 6px 0
+  }
+
+  .compact-list{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:4px}
+  .compact-list .item{font-size:9.5px;color:var(--ink);line-height:1.45}
+  .compact-list .item b{color:var(--navy)}
+  .check{color:var(--good);font-weight:800;margin-right:4px}
+
+  .role-table{width:100%;border-collapse:collapse;margin-top:4px}
+  .role-table th,.role-table td{font-size:9.5px;text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .role-table th{font-size:8.5px;text-transform:uppercase;color:var(--muted);letter-spacing:.3px;background:var(--slate);font-weight:700}
+  .role-table td b{color:var(--navy)}
+
+  /* Closing strip */
+  .closing{
+    margin-top:8px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;border-radius:8px;padding:10px 14px;
+    font-size:10px;line-height:1.5;
+  }
+  .closing b{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<!-- ============== PAGE 1: THE PRODUCT & THE PROBLEM ============== -->
+<div class="page">
+  <div class="brand-band">
+    <div class="brand-left">
+      <div>
+        <div class="brand-name">eSANGGUNI</div>
+        <div class="brand-sub">AI-Powered Local Governance · Republic of the Philippines</div>
+      </div>
+    </div>
+    <div class="brand-right">
+      Confidential Brief<br/>
+      Business Development Manager · CALABARZON + GMM
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Opportunity Brief for the Incoming BDM</div>
+    <div class="h1">The AI-native platform purpose-built for The Sanggunian.</div>
+    <div class="lede">
+      eSANGGUNI transforms how ordinances are researched, drafted, reviewed,
+      published, and consumed by citizens — anchored on R.A. 7160 (Local Government Code) and
+      the public's right to information. Three AI modules. One platform. Live in production.
+    </div>
+    <div class="badges">
+      <span class="badge">Live deployment · Pitogo, Quezon</span>
+      <span class="badge">Three AI modules: E.L.L.A. · O.B.R.A. · Y.A.L.A.</span>
+      <span class="badge">SaaS · Per-LGU subscription</span>
+    </div>
+  </div>
+
+  <div class="h2">The Solution — Three AI-Powered Modules, One Platform</div>
+  <div class="grid-3">
+    <div class="card module">
+      <span class="tag">E.L.L.A.</span>
+      <div class="ttl">Executive &amp; Legislative Legal Assistant</div>
+      <div class="desc">AI legal research grounded in R.A. 7160 and Philippine local governance law. Instant answers with citations — replaces hours of manual lookup.</div>
+    </div>
+    <div class="card module green">
+      <span class="tag">O.B.R.A.</span>
+      <div class="ttl">Ordinance Builder &amp; Review Assistant</div>
+      <div class="desc">Drafts, reviews and finalizes ordinances with AI-assisted compliance checks. Validates structure, flags risks, accelerates the legislative cycle.</div>
+    </div>
+    <div class="card module gold">
+      <span class="tag">Y.A.L.A.</span>
+      <div class="ttl">Your Accessible Legislative Aide</div>
+      <div class="desc">Public-facing chatbot in Filipino &amp; English. Answers citizen questions on ordinances, services, and Sanggunian proceedings 24/7.</div>
+    </div>
+  </div>
+
+  <div class="h2">Why LGUs Need This — and Why Now</div>
+  <div class="grid-2">
+    <div class="card tinted">
+      <div class="ttl">Daily challenges in every Sanggunian</div>
+      <ul class="tight">
+        <li>Ordinances live in filing cabinets, Word docs, and Facebook posts — not searchable.</li>
+        <li>Drafters re-invent the wheel; templates and citations to R.A. 7160 are inconsistent.</li>
+        <li>Secretariat staff manually research precedents across decades of records.</li>
+        <li>Citizens cannot find ordinances that affect taxes, business permits, or barangay life.</li>
+        <li>Compliance with FOI (E.O. No. 2) and SGLG transparency criteria is a yearly scramble.</li>
+      </ul>
+    </div>
+    <div class="card tinted">
+      <div class="ttl">The mandate making this urgent</div>
+      <ul class="tight">
+        <li><b>DILG digitalization push</b> — LGUs are graded on Seal of Good Local Governance (SGLG).</li>
+        <li><b>R.A. 11032 (Ease of Doing Business)</b> — pressure to publish and streamline.</li>
+        <li><b>R.A. 10173 (Data Privacy)</b> + FOI — proper records management is non-negotiable.</li>
+        <li><b>2025 election cycle</b> — incoming officials want quick wins and visible modernization.</li>
+        <li><b>AI is now a board-level topic</b> — Mayors and Vice Mayors are actively shopping.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="h2">Proof of Concept — Pitogo Is Already Live</div>
+  <div class="quote">
+    A real Sangguniang Bayan, real ordinances, a real public-facing portal.
+    You walk into prospect meetings with a working reference site,
+    a public ordinance library, and an AI assistant your buyer can show and demo live.
+    No vaporware. No long pilot.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">~160</div><div class="lbl">LGUs in your territory</div></div>
+    <div class="stat"><div class="num">5+1</div><div class="lbl">CALABARZON Provinces + NCR</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">AI modules to upsell</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">Live reference deployment</div></div>
+  </div>
+
+  <div class="pg-footer">
+    <span>eSANGGUNI · Confidential — for prospective Business Development Manager</span>
+    <span>Page 1 of 2</span>
+  </div>
+</div>
+
+<!-- ============== PAGE 2: THE TERRITORY & THE ROLE ============== -->
+<div class="page">
+  <div class="brand-band">
+    <div class="brand-left">
+      <div>
+        <div class="brand-name">eSANGGUNI</div>
+        <div class="brand-sub">The Territory · The Role · What Success Looks Like</div>
+      </div>
+    </div>
+    <div class="brand-right">
+      Business Development Manager<br/>
+      CALABARZON + Greater Metro Manila
+    </div>
+  </div>
+
+  <div class="h2" style="margin-top:12px">Your Territory — Where the Money Is</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="ttl">CALABARZON (Region IV-A)</div>
+      <div class="desc">
+        Cavite · Laguna · Batangas · Rizal · Quezon — the most populous and fastest-growing
+        region outside NCR. ~142 cities and municipalities, each with its own Sangguniang
+        Bayan/Panlungsod. High income-class LGUs with real procurement budgets and modernization KPIs.
+      </div>
+    </div>
+    <div class="card">
+      <div class="ttl">Greater Metro Manila (NCR + adjacent)</div>
+      <div class="desc">
+        16 highly urbanized cities + 1 municipality (Pateros), plus the urbanizing edges of
+        Bulacan and Rizal. Tech-forward Sanggunians, larger annual ordinances volume,
+        public scrutiny on transparency — a perfect ICP for E.L.L.A., O.B.R.A. and Y.A.L.A.
+      </div>
+    </div>
+  </div>
+
+  <div class="h2">What You Will Actually Do</div>
+  <table class="role-table">
+    <tr><th style="width:28%">Function</th><th>What it looks like week to week</th></tr>
+    <tr><td><b>Prospecting &amp; Access</b></td><td>Open doors with Mayors, Vice Mayors, SB Secretaries, IT Officers, and DILG field officers. Build a 60-LGU named account list across the territory.</td></tr>
+    <tr><td><b>Demo &amp; Discovery</b></td><td>Run live demos using the Pitogo deployment. Translate AI capabilities into language a Sanggunian Secretariat understands.</td></tr>
+    <tr><td><b>Pilot to Procurement</b></td><td>Move LGUs from interest → 30/60-day pilot → SB Resolution → procurement (negotiated, alternative mode, or competitive bidding).</td></tr>
+    <tr><td><b>Partnership Building</b></td><td>Cultivate relationships with Vice Mayors League, Sanggunian Secretaries League, Provincial Capitols, and DILG Regional Offices.</td></tr>
+    <tr><td><b>Pipeline Discipline</b></td><td>Weekly forecast, accurate CRM hygiene, post-mortems on losses, and monthly territory reviews with leadership.</td></tr>
+  </table>
+
+  <div class="h2">Who We Are Looking For</div>
+  <table class="role-table">
+    <tr><th style="width:28%">Trait</th><th>What it means in practice</th></tr>
+    <tr><td><b>Committed</b></td><td>Treats this like building a category, not closing a quarter.</td></tr>
+    <tr><td><b>Responsible</b></td><td>Owns the number, the relationships, and the reputation of eSANGGUNI in the field.</td></tr>
+    <tr><td><b>Reliable</b></td><td>When an LGU calls on Friday at 5 PM, the deal moves forward, not backward.</td></tr>
+    <tr><td><b>Comfortable in Government</b></td><td>Fluent with COA, BAC, SB Resolutions, and procurement realities.</td></tr>
+    <tr><td><b>Bilingual sales instinct</b></td><td>Filipino &amp; English, can read a room of council members.</td></tr>
+    <tr><td><b>Tech-credible</b></td><td>Can talk SaaS, AI, data privacy without faking it.</td></tr>
+    <tr><td><b>Self-driven</b></td><td>Works the territory like it's your business; we will not micromanage you.</td></tr>
+    <tr><td><b>Coachable</b></td><td>Willing to refine playbook with the founding team.</td></tr>
+  </table>
+
+  <div class="h2">Why This Role Is For You</div>
+  <div class="grid-2">
+    <div class="card tinted">
+      <div class="ttl">Category-defining product</div>
+      <div class="desc">First-mover in AI-native legislative software for Philippine LGUs. The buyer is awake, the budget is real, the competitor is the status quo.</div>
+    </div>
+    <div class="card tinted">
+      <div class="ttl">Real product, real reference</div>
+      <div class="desc">A live, working municipality deployment. You sell something that already works — not a roadmap.</div>
+    </div>
+    <div class="card tinted">
+      <div class="ttl">Founding-team seat</div>
+      <div class="desc">Direct line to the founders. Influence on pricing, packaging, and roadmap based on what your territory is telling you.</div>
+    </div>
+    <div class="card tinted">
+      <div class="ttl">Public-good upside</div>
+      <div class="desc">Every LGU you close makes governance more transparent and accessible to Filipinos. The pitch sells itself when you believe it.</div>
+    </div>
+  </div>
+
+  <div class="closing">
+    <b>Ready to own CALABARZON + Greater Metro Manila?</b> If you want a quota you can hunt, a product that works on day one, and a mission that matters — this is it.
+  </div>
+
+  <div class="pg-footer">
+    <span>eSANGGUNI · Confidential — Business Development Manager Brief</span>
+    <span>Page 2 of 2</span>
+  </div>
+</div>
+
+</body>
+</html>

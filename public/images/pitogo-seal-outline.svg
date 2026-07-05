@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Outer circle -->
+  <circle cx="32" cy="32" r="30" stroke-width="2"/>
+  <!-- Inner circle -->
+  <circle cx="32" cy="32" r="25"/>
+  <!-- Shield shape -->
+  <path d="M22 20h20v14c0 8-10 14-10 14s-10-6-10-14V20z" stroke-width="1.5"/>
+  <!-- Shield horizontal divider (flag) -->
+  <line x1="22" y1="28" x2="42" y2="28"/>
+  <!-- Shield diagonal (flag triangle) -->
+  <path d="M22 20l10 8l-10 8" stroke-width="1"/>
+  <!-- Sun at top of shield -->
+  <circle cx="32" cy="17" r="2.5" fill="currentColor" stroke="none"/>
+  <!-- Sun rays -->
+  <line x1="32" y1="13" x2="32" y2="11"/>
+  <line x1="35" y1="14" x2="36.5" y2="12.5"/>
+  <line x1="36" y1="17" x2="38" y2="17"/>
+  <line x1="35" y1="20" x2="36.5" y2="21.5"/>
+  <line x1="32" y1="21" x2="32" y2="23"/>
+  <line x1="29" y1="20" x2="27.5" y2="21.5"/>
+  <line x1="28" y1="17" x2="26" y2="17"/>
+  <line x1="29" y1="14" x2="27.5" y2="12.5"/>
+</svg>

@@ -32,10 +32,32 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.env.local
+.env.production
 
 # vercel
 .vercel
+.vercel-tmp/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Python deploy/debug scripts (contain hardcoded VPS credentials)
+*.py
+__pycache__/
+
+# Script output files
+scripts/*.txt
+scripts/*.json
+
+# Junk files
+nul
+src/nul
+console.log*
+
+# Data directory (generated at build time)
+data/
+
+# OS files
+Thumbs.db
